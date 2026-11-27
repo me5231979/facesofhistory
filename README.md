@@ -44,7 +44,7 @@ or archaeological evidence. Historical claims rely on identified, properly licen
 
 ## Hero
 
-Full-bleed hero: three portrait panels (`assets/img/face-*.jpg`) side by side with a slow
-drift, title overlaid. On phones it shows one face at a time, crossfading every 7 s.
+Full-bleed hero: three sets of three portrait panels (`assets/img/face-*.jpg`, all color-graded to the brand palette) rotating every 9 s, title overlaid.
+On phones it shows all nine faces one at a time, every 6 s.
 To swap in a video loop, see the comment at the top of the hero in `index.html`:
 keep the clip muted, ~10–20 s, under ~3 MB, with a poster image.
