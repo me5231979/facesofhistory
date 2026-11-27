@@ -33,22 +33,40 @@
     });
   });
 
-  // Hero: on phones, crossfade one face at a time; pause button stops all motion
+  // Hero: desktop rotates through sets of three faces; phones show one face at a time
   var hero = document.querySelector('.hero');
   if (hero) {
+    var sets = hero.querySelectorAll('.hero-set');
     var panels = hero.querySelectorAll('.hero-panel');
     var pauseBtn = hero.querySelector('.hero-pause');
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var narrow = window.matchMedia('(max-width: 760px)');
-    var idx = 0, timer = null;
+    var setIdx = 0, panelIdx = 0, timer = null;
+    if (panels[0]) panels[0].classList.add('is-active');
+    function eager(el) { el.querySelectorAll('img').forEach(function (i) { i.loading = 'eager'; }); }
     function next() {
-      if (!narrow.matches) return;
-      panels[idx].classList.remove('is-active');
-      idx = (idx + 1) % panels.length;
-      panels[idx].classList.add('is-active');
+      if (narrow.matches) {
+        panels[panelIdx].classList.remove('is-active');
+        panelIdx = (panelIdx + 1) % panels.length;
+        eager(panels[panelIdx]);
+        panels[panelIdx].classList.add('is-active');
+      } else {
+        sets[setIdx].classList.remove('is-active');
+        setIdx = (setIdx + 1) % sets.length;
+        eager(sets[setIdx]);
+        sets[setIdx].classList.add('is-active');
+      }
     }
-    function start() { if (!timer && !reduced && panels.length > 1) timer = setInterval(next, 7000); }
+    function start() {
+      if (timer || reduced) return;
+      timer = setInterval(next, narrow.matches ? 6000 : 9000);
+    }
     function stop() { clearInterval(timer); timer = null; }
+    narrow.addEventListener && narrow.addEventListener('change', function () {
+      stop(); if (!hero.classList.contains('paused')) start();
+    });
+    // warm up the next set's images once the page has loaded
+    window.addEventListener('load', function () { if (sets[1]) eager(sets[1]); });
     start();
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) stop(); else if (!hero.classList.contains('paused')) start();

@@ -151,20 +151,25 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 }
 @supports (min-height: 100svh) { .hero { min-height: calc(100svh - 72px); } }
 
-.hero-panels {
-  position: absolute; inset: 0; z-index: -2;
+.hero-panels { position: absolute; inset: 0; z-index: -2; }
+.hero-set {
+  position: absolute; inset: 0;
   display: grid; grid-template-columns: repeat(3, 1fr);
+  opacity: 0; transition: opacity 1.8s ease;
 }
+.hero-set.is-active { opacity: 1; }
 .hero-panel { position: relative; margin: 0; overflow: hidden; }
 .hero-panel + .hero-panel { border-left: 1px solid rgba(172, 103, 70, 0.45); }
 .hero-panel img {
   width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%;
   filter: saturate(0.85) contrast(1.04);
   animation: drift 26s ease-in-out infinite alternate;
+  animation-play-state: paused;
 }
+.hero-set.is-active .hero-panel img { animation-play-state: running; }
 .hero-panel:nth-child(2) img { animation-name: drift-out; animation-delay: -8s; }
 .hero-panel:nth-child(3) img { animation-delay: -16s; }
-.hero.paused .hero-panel img { animation-play-state: paused; }
+.hero.paused .hero-panel img { animation-play-state: paused !important; }
 @keyframes drift     { from { transform: scale(1.0) translateY(0); }    to { transform: scale(1.08) translateY(-1.5%); } }
 @keyframes drift-out { from { transform: scale(1.08) translateY(-1.5%); } to { transform: scale(1.0) translateY(0); } }
 
@@ -240,8 +245,10 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 
 /* Phones & small tablets: one full-bleed face at a time, crossfading */
 @media (max-width: 760px) {
-  .hero-panels { display: block; bottom: auto; height: 64%; }
+  .hero-panels { bottom: auto; height: 64%; }
+  .hero-set { display: block; opacity: 1; transition: none; }
   .hero-panel { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease; }
+  .hero-panel.is-active img { animation-play-state: running; }
   .hero-panel + .hero-panel { border-left: 0; }
   .hero-panel.is-active { opacity: 1; }
   .hero-panel img { object-position: 50% 12%; }
@@ -254,7 +261,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-panel img, .scroll-cue span { animation: none; }
-  .hero-panel { transition: none; }
+  .hero-panel, .hero-set { transition: none; }
   .hero-pause { display: none; }
 }
 
