@@ -354,6 +354,8 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   border-radius: var(--radius);
   transition: border-color .25s, transform .25s;
 }
+.lineup-card-active { border-color: rgba(172, 103, 70, 0.6); }
+.lineup-tag { position: absolute; top: 22px; right: 20px; border-color: var(--copper); color: var(--copper-light); }
 .lineup-card:hover { border-color: rgba(172, 103, 70, 0.6); transform: translateY(-3px); }
 .lineup-year {
   font-family: var(--serif); font-size: 2.5rem; line-height: 1; margin: 0 0 18px;
