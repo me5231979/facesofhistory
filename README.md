@@ -29,6 +29,7 @@ Then open http://localhost:8000.
 ## Adding an episode
 
 1. Add the thumbnail to `assets/img/` (1280×720 JPG + WebP).
+   If the person is listed under "On the horizon", remove their lineup card.
 2. Copy the Episode 01 `<article class="episode episode-featured">` block in `index.html`.
 3. Set `data-video-id` to the YouTube video ID (the part after `/embed/` or `?v=`).
 
@@ -40,3 +41,9 @@ Live at https://www.facesofhistory.ai (Vercel project `facesofhistory`; the apex
 
 Portraits and scenes are AI-generated editorial interpretations, not archival photographs
 or archaeological evidence. Historical claims rely on identified, properly licensed sources.
+
+## Hero
+
+The hero cycles portrait crops (`assets/img/face-*.jpg`, 720×900) with a slow push-in.
+To use a video loop instead, see the comment above `.hero-reel` in `index.html`:
+keep the clip muted, ~10–20 s, under ~3 MB, with a poster image.

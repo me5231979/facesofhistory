@@ -55,23 +55,48 @@
   <main id="main">
     <!-- HERO -->
     <section class="hero" id="top">
-      <div class="container">
-        <figure class="hero-art">
-          <picture>
-            <source srcset="assets/img/channel-banner.webp" type="image/webp">
-            <img src="assets/img/channel-banner.jpg" width="1600" height="900"
-                 alt="Faces of History title artwork: engraved-style portraits flank the series title and the line 'The people behind the turning points.'">
-          </picture>
-        </figure>
+      <div class="container hero-grid">
         <div class="hero-copy">
           <p class="eyebrow">A documentary series</p>
-          <h1>The people behind the turning points.</h1>
-          <p class="lede">Faces of History explores the lives, choices, ambitions, and contradictions that shaped our world — placing famous figures and overlooked lives in their historical context.</p>
-          <p class="lede lede-accent">It is also an experiment with a purpose: to show that artificial intelligence, used with care, can help more people learn the things that matter.</p>
+          <h1><span class="hero-title">Faces of History</span>
+            <span class="hero-tagline">The people behind the turning points.</span></h1>
+          <p class="lede">The lives, choices, ambitions, and contradictions that shaped our world — famous figures and overlooked lives, placed in their historical context.</p>
+          <p class="lede lede-accent">Made with AI, held to a historian's standard — to show that AI, used with care, can help more people learn the things that matter.</p>
           <div class="actions">
-            <a class="btn" href="#episodes">Watch the episodes</a>
+            <a class="btn" href="#episodes">Watch the latest</a>
             <a class="btn btn-ghost" href="https://www.youtube.com/channel/UCbwmkxrd6FBKhI5WVusMVkg?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a>
           </div>
+        </div>
+
+        <!-- Hero reel: slow-moving portraits. To switch to a video loop later, replace the
+             .reel-slide figures with:
+             <video class="reel-video" autoplay muted loop playsinline poster="assets/img/face-mudd.jpg">
+               <source src="assets/video/hero.mp4" type="video/mp4"></video> -->
+        <div class="hero-reel" aria-roledescription="carousel" aria-label="Faces from the series">
+          <figure class="reel-slide is-active">
+            <picture>
+              <source srcset="assets/img/face-mudd.webp" type="image/webp">
+              <img src="assets/img/face-mudd.jpg" width="720" height="900" alt="Engraved-style portrait of Dr. Samuel A. Mudd.">
+            </picture>
+            <figcaption><span>Episode 01</span> Dr. Samuel A. Mudd</figcaption>
+          </figure>
+          <figure class="reel-slide">
+            <picture>
+              <source srcset="assets/img/face-hannibal.webp" type="image/webp">
+              <img src="assets/img/face-hannibal.jpg" width="720" height="900" loading="lazy" alt="Engraved-style reconstruction of Hannibal in a red cloak against the Alps.">
+            </picture>
+            <figcaption><span>Episode 02</span> Hannibal</figcaption>
+          </figure>
+          <figure class="reel-slide">
+            <picture>
+              <source srcset="assets/img/face-douglass.webp" type="image/webp">
+              <img src="assets/img/face-douglass.jpg" width="720" height="900" loading="lazy" alt="Engraved-style portrait of Frederick Douglass.">
+            </picture>
+            <figcaption><span>Coming</span> Frederick Douglass</figcaption>
+          </figure>
+          <button class="reel-pause" type="button" aria-pressed="false">
+            <span class="sr-only">Pause portrait animation</span>
+          </button>
         </div>
       </div>
     </section>
@@ -127,11 +152,43 @@
           </div>
         </article>
 
-        <div class="more-coming">
-          <img src="assets/img/mark-180.png" alt="" width="72" height="72" loading="lazy">
-          <div>
-            <h3>More faces are on the way</h3>
-            <p>New episodes are in research and production — famous figures and overlooked lives alike. <a href="https://www.youtube.com/channel/UCbwmkxrd6FBKhI5WVusMVkg?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a> to meet them first.</p>
+        <div class="lineup">
+          <header class="lineup-head">
+            <h3>On the horizon</h3>
+            <p>Future episodes in development — and more to come.</p>
+          </header>
+          <ul class="lineup-grid">
+            <li class="lineup-card">
+              <p class="lineup-year">1838</p>
+              <h4>Frederick Douglass</h4>
+              <p class="lineup-dates">c. 1818 – 1895</p>
+              <p>He escaped slavery disguised as a sailor, then taught himself to wield words until a nation had to listen.</p>
+            </li>
+            <li class="lineup-card">
+              <p class="lineup-year">1776</p>
+              <h4>Thomas Jefferson</h4>
+              <p class="lineup-dates">1743 – 1826</p>
+              <p>He wrote that all men are created equal — and enslaved more than six hundred people over his lifetime.</p>
+            </li>
+            <li class="lineup-card">
+              <p class="lineup-year">49 BC</p>
+              <h4>Julius Caesar</h4>
+              <p class="lineup-dates">100 – 44 BC</p>
+              <p>He crossed a small river called the Rubicon, and the Roman Republic never recovered.</p>
+            </li>
+            <li class="lineup-card">
+              <p class="lineup-year">1937</p>
+              <h4>Amelia Earhart</h4>
+              <p class="lineup-dates">1897 – disappeared 1937</p>
+              <p>The first woman to fly solo across the Atlantic set out to circle the globe — and vanished over the Pacific.</p>
+            </li>
+          </ul>
+          <div class="more-coming">
+            <img src="assets/img/mark-180.png" alt="" width="72" height="72" loading="lazy">
+            <div>
+              <h3>And many more faces</h3>
+              <p>Famous figures and overlooked lives alike. <a href="https://www.youtube.com/channel/UCbwmkxrd6FBKhI5WVusMVkg?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a> to meet them first.</p>
+            </div>
           </div>
         </div>
       </div>
