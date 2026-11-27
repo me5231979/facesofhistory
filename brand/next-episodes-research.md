@@ -55,3 +55,46 @@ The homepage hero shows three faces at a time and rotates through three sets:
 1. **On the channel now:** Mudd, Hannibal, Douglass
 2. **Planned next:** Jefferson, Caesar, Earhart
 3. **From this research:** Tubman, Benedict Arnold, Cleopatra
+
+---
+
+## What schools and the public find interesting
+
+Public data, compiled November 2026.
+
+### What schools are required to teach
+
+- **State standards name 737 people.** That count is 559 men and 178 women (Smithsonian / National Women's History Museum, 2017).
+- **Most-named women in state standards:** Rosa Parks (34 states), Susan B. Anthony (30) and Harriet Tubman (27), then Elizabeth Cady Stanton, Sojourner Truth, Abigail Adams and Harriet Beecher Stowe. Eleanor Roosevelt and Sacagawea are also among the most mentioned.
+  - [NWHM: Where are the Women?](https://www.womenshistory.org/social-studies-standards)
+  - [Smithsonian](https://www.smithsonianmag.com/history/what-schools-teach-womens-history-180971447/)
+- **Gaps in the standards:** Queen Liliʻuokalani is the only Asian or Pacific Islander woman named, and 98 of the 178 women appear only once. These are the overlooked lives.
+
+### Who students know
+
+- **Most-named Americans,** with presidents excluded: Martin Luther King Jr. (67%), Rosa Parks (60%) and Harriet Tubman (44%) (Wineburg & Monte-Sano, *Journal of American History*, 2008; about 2,000 11th and 12th graders). [Stanford summary](https://news.stanford.edu/pr/2008/pr-heroes-022008.html)
+
+### What the public likes
+
+- **YouGov ratings of historical figures, U.S.** (share with a positive opinion): Benjamin Franklin 79%, Jesus 72%, Alexander Graham Bell 68%, Alfred Nobel 55%, Christopher Columbus 55%. [YouGov](https://yougov.com/en-us/ratings/historical-figures)
+- **YouGov presidents:** Abraham Lincoln is the most popular president. [YouGov](https://yougov.com/en-us/articles/37200-most-and-least-popular-us-presidents-according-ame)
+- **YouGov, most influential woman in U.S. history** (asked of women): Rosa Parks 25%, Harriet Tubman 13%, Ruth Bader Ginsburg 7%, Betsy Ross 5%, Clara Barton 4%. [YouGov](https://yougov.com/en-us/articles/22606-famous-women-in-history-survey)
+- **Global fame, MIT Pantheon** (Wikipedia reach across languages): ancient figures lead, with Aristotle, Plato and Jesus at the top. [MIT Technology Review](https://www.technologyreview.com/2015/03/09/168949/the-database-for-individuals-who-have-transcended-linguistic-temporal-and-geographic/amp/)
+
+### Shortlist from this data
+
+These people show up in both school and public data and are not yet planned:
+
+| Person | Evidence | Turning point / angle |
+|---|---|---|
+| Abraham Lincoln | Most popular president (YouGov) | Follows directly from the Mudd episode |
+| Rosa Parks | Top in standards, with students, and with women (YouGov) | Dec. 1, 1955: an activist's deliberate choice, not just a tired seamstress |
+| Benjamin Franklin | Most-liked historical figure (YouGov 79%) | Owned enslaved people, later an abolitionist |
+| Susan B. Anthony | #2 in state standards | Arrested for voting, 1872 |
+| Sojourner Truth | Top 5 in state standards | Sued for her son's freedom and won, 1828 |
+| Sacagawea | Among the most mentioned in standards | Lewis and Clark, 1805; little is known in her own words |
+| Martin Luther King Jr. | Students' #1 | Birmingham, 1963. Note: his estate controls his speeches |
+| Christopher Columbus | 55% positive, and contested | 1492: the series' "contradictions" theme |
+| Clara Barton | YouGov top 10 women | Battlefield nurse who founded the American Red Cross |
+| Queen Liliʻuokalani | The only API woman in the standards | Overthrow of Hawaii, 1893 |
+| Socrates or Aristotle | Top of global fame (Pantheon) | Socrates' trial, 399 BC |
