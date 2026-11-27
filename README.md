@@ -34,8 +34,7 @@ Then open http://localhost:8000.
 
 ## Deploying
 
-Works as-is on GitHub Pages (Settings → Pages → deploy from `main`, root folder),
-Netlify, or Vercel.
+Live at https://www.facesofhistory.ai (Vercel project `facesofhistory`; the apex domain redirects to www).
 
 ## Imagery note
 
