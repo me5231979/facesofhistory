@@ -54,51 +54,50 @@
 
   <main id="main">
     <!-- HERO -->
-    <section class="hero" id="top">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">A documentary series</p>
-          <h1><span class="hero-title">Faces of History</span>
-            <span class="hero-tagline">The people behind the turning points.</span></h1>
-          <p class="lede">The lives, choices, ambitions, and contradictions that shaped our world — famous figures and overlooked lives, placed in their historical context.</p>
-          <p class="lede lede-accent">Made with AI, held to a historian's standard — to show that AI, used with care, can help more people learn the things that matter.</p>
-          <div class="actions">
-            <a class="btn" href="#episodes">Watch the latest</a>
-            <a class="btn btn-ghost" href="https://www.youtube.com/channel/UCbwmkxrd6FBKhI5WVusMVkg?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a>
-          </div>
-        </div>
+    <section class="hero" id="top" aria-label="Faces of History">
+      <!-- Full-bleed hero. To use a video loop later, replace .hero-panels' figures with:
+           <video class="hero-video" autoplay muted loop playsinline poster="assets/img/face-mudd.jpg">
+             <source src="assets/video/hero.mp4" type="video/mp4"></video> -->
+      <div class="hero-panels">
+        <figure class="hero-panel is-active">
+          <picture>
+            <source srcset="assets/img/face-mudd.webp" type="image/webp">
+            <img src="assets/img/face-mudd.jpg" width="700" height="1125" alt="Engraved-style portrait of Dr. Samuel A. Mudd.">
+          </picture>
+          <figcaption><span>Episode 01</span>Dr. Samuel A. Mudd</figcaption>
+        </figure>
+        <figure class="hero-panel">
+          <picture>
+            <source srcset="assets/img/face-hannibal.webp" type="image/webp">
+            <img src="assets/img/face-hannibal.jpg" width="560" height="1125" fetchpriority="low" alt="Engraved-style reconstruction of Hannibal in a red cloak against the Alps.">
+          </picture>
+          <figcaption><span>Episode 02</span>Hannibal</figcaption>
+        </figure>
+        <figure class="hero-panel">
+          <picture>
+            <source srcset="assets/img/face-douglass.webp" type="image/webp">
+            <img src="assets/img/face-douglass.jpg" width="460" height="900" fetchpriority="low" alt="Engraved-style portrait of Frederick Douglass.">
+          </picture>
+          <figcaption><span>Coming</span>Frederick Douglass</figcaption>
+        </figure>
+      </div>
+      <div class="hero-shade" aria-hidden="true"></div>
 
-        <!-- Hero reel: slow-moving portraits. To switch to a video loop later, replace the
-             .reel-slide figures with:
-             <video class="reel-video" autoplay muted loop playsinline poster="assets/img/face-mudd.jpg">
-               <source src="assets/video/hero.mp4" type="video/mp4"></video> -->
-        <div class="hero-reel" aria-roledescription="carousel" aria-label="Faces from the series">
-          <figure class="reel-slide is-active">
-            <picture>
-              <source srcset="assets/img/face-mudd.webp" type="image/webp">
-              <img src="assets/img/face-mudd.jpg" width="720" height="900" alt="Engraved-style portrait of Dr. Samuel A. Mudd.">
-            </picture>
-            <figcaption><span>Episode 01</span> Dr. Samuel A. Mudd</figcaption>
-          </figure>
-          <figure class="reel-slide">
-            <picture>
-              <source srcset="assets/img/face-hannibal.webp" type="image/webp">
-              <img src="assets/img/face-hannibal.jpg" width="720" height="900" loading="lazy" alt="Engraved-style reconstruction of Hannibal in a red cloak against the Alps.">
-            </picture>
-            <figcaption><span>Episode 02</span> Hannibal</figcaption>
-          </figure>
-          <figure class="reel-slide">
-            <picture>
-              <source srcset="assets/img/face-douglass.webp" type="image/webp">
-              <img src="assets/img/face-douglass.jpg" width="720" height="900" loading="lazy" alt="Engraved-style portrait of Frederick Douglass.">
-            </picture>
-            <figcaption><span>Coming</span> Frederick Douglass</figcaption>
-          </figure>
-          <button class="reel-pause" type="button" aria-pressed="false">
-            <span class="sr-only">Pause portrait animation</span>
-          </button>
+      <div class="container hero-content">
+        <p class="eyebrow">A documentary series</p>
+        <h1><span class="hero-title">Faces of History</span>
+          <span class="hero-tagline">The people behind the turning points.</span></h1>
+        <p class="lede">The lives, choices, ambitions, and contradictions that shaped our world — told through the people who lived them. Made with AI, held to a historian's standard.</p>
+        <div class="actions">
+          <a class="btn" href="#episodes">Watch the latest</a>
+          <a class="btn btn-ghost" href="https://www.youtube.com/channel/UCbwmkxrd6FBKhI5WVusMVkg?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a>
         </div>
       </div>
+
+      <button class="hero-pause" type="button" aria-pressed="false">
+        <span class="sr-only">Pause background animation</span>
+      </button>
+      <a class="scroll-cue" href="#episodes" aria-label="Scroll to episodes"><span></span></a>
     </section>
 
     <!-- EPISODES -->

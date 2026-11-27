@@ -33,32 +33,30 @@
     });
   });
 
-  // Hero reel: crossfade portraits every 7s with a slow push-in (CSS)
-  var reel = document.querySelector('.hero-reel');
-  if (reel) {
-    var slides = reel.querySelectorAll('.reel-slide');
-    var pauseBtn = reel.querySelector('.reel-pause');
+  // Hero: on phones, crossfade one face at a time; pause button stops all motion
+  var hero = document.querySelector('.hero');
+  if (hero) {
+    var panels = hero.querySelectorAll('.hero-panel');
+    var pauseBtn = hero.querySelector('.hero-pause');
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var narrow = window.matchMedia('(max-width: 760px)');
     var idx = 0, timer = null;
-    function show(n) {
-      slides[idx].classList.remove('is-active');
-      idx = (n + slides.length) % slides.length;
-      var img = slides[idx].querySelector('img');
-      if (img) img.loading = 'eager';
-      slides[idx].classList.add('is-active');
+    function next() {
+      if (!narrow.matches) return;
+      panels[idx].classList.remove('is-active');
+      idx = (idx + 1) % panels.length;
+      panels[idx].classList.add('is-active');
     }
-    function start() { if (!timer && slides.length > 1) timer = setInterval(function () { show(idx + 1); }, 7000); }
+    function start() { if (!timer && !reduced && panels.length > 1) timer = setInterval(next, 7000); }
     function stop() { clearInterval(timer); timer = null; }
-    if (!reduced) {
-      start();
-      document.addEventListener('visibilitychange', function () {
-        if (document.hidden) stop(); else if (!reel.classList.contains('paused')) start();
-      });
-    }
+    start();
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stop(); else if (!hero.classList.contains('paused')) start();
+    });
     if (pauseBtn) pauseBtn.addEventListener('click', function () {
-      var paused = reel.classList.toggle('paused');
+      var paused = hero.classList.toggle('paused');
       pauseBtn.setAttribute('aria-pressed', String(paused));
-      pauseBtn.querySelector('.sr-only').textContent = paused ? 'Play portrait animation' : 'Pause portrait animation';
+      pauseBtn.querySelector('.sr-only').textContent = paused ? 'Play background animation' : 'Pause background animation';
       if (paused) stop(); else start();
     });
   }

@@ -44,6 +44,7 @@ or archaeological evidence. Historical claims rely on identified, properly licen
 
 ## Hero
 
-The hero cycles portrait crops (`assets/img/face-*.jpg`, 720×900) with a slow push-in.
-To use a video loop instead, see the comment above `.hero-reel` in `index.html`:
+Full-bleed hero: three portrait panels (`assets/img/face-*.jpg`) side by side with a slow
+drift, title overlaid. On phones it shows one face at a time, crossfading every 7 s.
+To swap in a video loop, see the comment at the top of the hero in `index.html`:
 keep the clip muted, ~10–20 s, under ~3 MB, with a poster image.
