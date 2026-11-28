@@ -24,7 +24,7 @@ Each candidate was scored on five things:
 
 ## Recommended lineup
 
-Already planned by the creator: Frederick Douglass, Thomas Jefferson, Julius Caesar, Amelia Earhart.
+Already planned by the creator: Frederick Douglass, Thomas Jefferson, Julius Caesar, Sacagawea (replaced Amelia Earhart in Nov 2026: her estate licenses her name and likeness). Sitting Bull is a strong future option.
 
 New recommendations, in priority order:
 

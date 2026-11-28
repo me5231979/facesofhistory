@@ -92,11 +92,18 @@ function rateLimited(ip) {
   return list.length > RATE_LIMIT;
 }
 
+// Remove email addresses and phone numbers before anything is sent to the AI provider.
+function redact(text) {
+  return text
+    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[email removed]")
+    .replace(/(?:\+?\d{1,2}[\s.-]?)?(?:\(\d{3}\)|\d{3})[\s.-]?\d{3}[\s.-]?\d{4}\b/g, "[phone removed]");
+}
+
 function cleanMessages(raw) {
   if (!Array.isArray(raw) || raw.length === 0) return null;
   const msgs = raw.slice(-MAX_TURNS).map((m) => ({
     role: m && m.role === "assistant" ? "assistant" : "user",
-    content: typeof m?.content === "string" ? m.content.trim().slice(0, MAX_CHARS * 2) : "",
+    content: typeof m?.content === "string" ? redact(m.content.trim().slice(0, MAX_CHARS * 2)) : "",
   }));
   while (msgs.length && msgs[0].role !== "user") msgs.shift();
   if (!msgs.length || msgs[msgs.length - 1].role !== "user") return null;

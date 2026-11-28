@@ -224,17 +224,51 @@
     panel.className = 'talk-panel'; panel.hidden = true;
     var pid = 'talk-' + key; panel.id = pid; toggle.setAttribute('aria-controls', pid);
     box.appendChild(panel);
-    var chat = buildChat(panel, { character: key, name: name, audience: 'general', idBase: pid, avatar: box.dataset.avatar,
+    var gate = document.createElement('div'); gate.className = 'age-gate'; panel.appendChild(gate);
+    var chatArea = document.createElement('div'); panel.appendChild(chatArea);
+    var chat = buildChat(chatArea, { character: key, name: name, audience: 'general', idBase: pid, avatar: box.dataset.avatar,
       greeting: GREETING[key], starters: STARTERS[key], placeholder: 'Ask ' + name + ' a question…',
       endText: 'Our time together has ended. Thank you for your questions. To keep learning, watch the episode or explore the sources.',
       notice: '<strong>For learning and fun.</strong> This is an AI interpretation of ' + name +
         ', not the real person. It speaks only from the historical record and knows nothing after its own lifetime. It can make mistakes, so check what you learn against real sources. Please don’t share personal information. We don\u2019t save your chats; your questions are sent to our AI provider only to create replies. <a href="terms.html">Terms of Use</a> \u00b7 <a href="privacy.html">Privacy</a>' });
+    // Neutral age question (COPPA, mixed-audience site). The answer stays on this device.
+    function showGate() {
+      var status = getAge();
+      chatArea.hidden = status !== 'adult'; gate.hidden = status === 'adult';
+      if (status === 'adult') return chat.focus();
+      if (status === 'child') {
+        gate.innerHTML = '<p class="age-msg">This chat is for older students and grown-ups. You can still talk with ' + name + ' in our Kid Cuts version, made just for young learners!</p>' +
+          '<button class="btn btn-small" type="button">Go to Kid Cuts</button>';
+        gate.querySelector('button').addEventListener('click', function () {
+          var pick = document.querySelector('.kidtalk-pick[data-character="' + key + '"]');
+          document.getElementById('kid-cuts').scrollIntoView({ behavior: 'smooth' });
+          if (pick) setTimeout(function () { pick.click(); }, 400);
+        });
+        return gate.querySelector('button').focus();
+      }
+      var y = new Date().getFullYear(), opts = '<option value="">Select a year</option>';
+      for (var i = y; i >= y - 100; i--) opts += '<option value="' + i + '">' + i + '</option>';
+      gate.innerHTML = '<form class="age-form"><label for="' + pid + '-age">Before you start, what year were you born?</label>' +
+        '<div class="age-row"><select id="' + pid + '-age" required>' + opts + '</select>' +
+        '<button class="btn btn-small" type="submit">Continue</button></div>' +
+        '<p class="age-note">Your answer stays on this device and is never sent to us.</p></form>';
+      var f = gate.querySelector('form');
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var v = parseInt(f.querySelector('select').value, 10); if (!v) return;
+        setAge(new Date().getFullYear() - v >= 14 ? 'adult' : 'child');
+        showGate();
+      });
+      f.querySelector('select').focus();
+    }
     toggle.addEventListener('click', function () {
       var open = toggle.getAttribute('aria-expanded') === 'true';
       toggle.setAttribute('aria-expanded', String(!open)); panel.hidden = open;
-      if (!open) chat.focus();
+      if (!open) showGate();
     });
   });
+  function getAge() { try { return sessionStorage.getItem('fohAge') || window.__fohAge || null; } catch (e) { return window.__fohAge || null; } }
+  function setAge(v) { window.__fohAge = v; try { sessionStorage.setItem('fohAge', v); } catch (e) {} }
 
   // Kid Cuts chat: pick a face, then talk
   document.querySelectorAll('.kidtalk').forEach(function (box) {

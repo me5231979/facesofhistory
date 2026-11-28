@@ -720,3 +720,13 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .stat-num { white-space: normal; }
 .talk-done { margin: 0; font-weight: 600; color: var(--kc-ink); }
 .talk-form[hidden] { display: none; }
+
+/* Age question before grown-up chats */
+.age-gate { padding: 4px 0 8px; }
+.age-gate[hidden] { display: none; }
+.age-form label { display: block; font-family: var(--serif); font-size: 1.25rem; margin-bottom: 12px; }
+.age-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.age-row select { font: inherit; color: var(--bone); background: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 10px 18px; min-width: 180px; }
+.age-row select:focus-visible { outline: 2px solid var(--copper-light); outline-offset: 2px; }
+.age-note { margin: 10px 0 0; font-size: 0.8125rem; color: var(--sage); }
+.age-msg { color: var(--bone); margin-bottom: 14px; }
