@@ -90,33 +90,40 @@
     mudd: 'Good evening. I am Dr. Samuel Mudd, or an interpretation drawn from the record of my life and trial. Ask what you wish, and I will tell you what is known.',
     hannibal: 'I am Hannibal of Carthage, or an interpretation of him. Know that most of what is told of me comes from my enemies, the Romans. Ask, and I will answer.'
   };
-  document.querySelectorAll('.talk').forEach(function (box) {
-    var key = box.dataset.character, name = box.dataset.name;
-    var toggle = box.querySelector('.talk-toggle');
-    var panel = document.createElement('div');
-    panel.className = 'talk-panel'; panel.hidden = true;
-    var pid = 'talk-' + key; panel.id = pid; toggle.setAttribute('aria-controls', pid);
-    panel.innerHTML =
-      '<p class="talk-notice"><strong>For learning and fun.</strong> This is an AI interpretation of ' + name +
-      ', not the real person. It speaks only from the historical record and knows nothing after its own lifetime. It can make mistakes, so check what you learn against real sources. Please don’t share personal information. Nothing you type is saved.</p>' +
+  var KID = {
+    mudd: { name: 'Dr. Mudd', full: 'Dr. Samuel A. Mudd',
+      greeting: 'Hello there! I’m Dr. Mudd, a country doctor from Maryland. Well, I’m really an AI version of him, made from history books. What would you like to ask me?',
+      starters: ['What was it like being a doctor long ago?', 'Who knocked on your door?', 'What was the fort on the island like?'] },
+    hannibal: { name: 'Hannibal', full: 'Hannibal',
+      greeting: 'Greetings! I’m Hannibal, a general from Carthage. Well, I’m really an AI version of him, made from history books. Want to hear how I took elephants over the mountains?',
+      starters: ['How did elephants climb the Alps?', 'Where is Carthage?', 'What was it like being a general?'] },
+    douglass: { name: 'Frederick Douglass', full: 'Frederick Douglass',
+      greeting: 'Hello, friend! I’m Frederick Douglass. Well, I’m really an AI version of him, made from my own books and history. I love reading. What would you like to know?',
+      starters: ['How did you learn to read?', 'How did you become free?', 'What was your newspaper about?'] }
+  };
+
+  // Shared chat engine. opts: {character, name, audience, greeting, starters, notice, placeholder, idBase}
+  function buildChat(container, opts) {
+    var pid = opts.idBase;
+    container.innerHTML =
+      '<p class="talk-notice">' + opts.notice + '</p>' +
       '<div class="talk-log" role="log" aria-live="polite"></div>' +
       '<div class="talk-starters"></div>' +
-      '<form class="talk-form"><label class="sr-only" for="' + pid + '-in">Your question for ' + name + '</label>' +
-      '<input id="' + pid + '-in" maxlength="500" autocomplete="off" placeholder="Ask ' + name + ' a question…">' +
+      '<form class="talk-form"><label class="sr-only" for="' + pid + '-in">Your question for ' + opts.name + '</label>' +
+      '<input id="' + pid + '-in" maxlength="' + (opts.audience === 'kids' ? 200 : 500) + '" autocomplete="off" placeholder="' + opts.placeholder + '">' +
       '<button class="btn btn-small" type="submit">Ask</button></form>';
-    box.appendChild(panel);
-    var log = panel.querySelector('.talk-log'), form = panel.querySelector('form');
-    var input = form.querySelector('input'), send = form.querySelector('button'), starters = panel.querySelector('.talk-starters');
+    var log = container.querySelector('.talk-log'), form = container.querySelector('form');
+    var input = form.querySelector('input'), send = form.querySelector('button'), starters = container.querySelector('.talk-starters');
     var history = [];
     function add(role, text, cls) {
       var el = document.createElement('div');
       el.className = 'talk-msg ' + (role === 'user' ? 'from-you' : 'from-them') + (cls ? ' ' + cls : '');
-      if (role !== 'user') { var who = document.createElement('span'); who.className = 'who'; who.textContent = name + ' (AI)'; el.appendChild(who); }
+      if (role !== 'user') { var who = document.createElement('span'); who.className = 'who'; who.textContent = opts.name + ' (AI)'; el.appendChild(who); }
       el.appendChild(document.createTextNode(text));
       log.appendChild(el); log.scrollTo({ top: log.scrollHeight, behavior: 'smooth' }); return el;
     }
-    add('assistant', GREETING[key]);
-    (STARTERS[key] || []).forEach(function (q) {
+    add('assistant', opts.greeting);
+    (opts.starters || []).forEach(function (q) {
       var b = document.createElement('button'); b.type = 'button'; b.textContent = q;
       b.addEventListener('click', function () { ask(q); });
       starters.appendChild(b);
@@ -128,7 +135,7 @@
       input.value = ''; send.disabled = true;
       var wait = add('assistant', '', 'thinking typing');
       fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ character: key, messages: history.slice(-16) }) })
+        body: JSON.stringify({ character: opts.character, audience: opts.audience, messages: history.slice(-16) }) })
         .then(function (r) {
           var type = r.headers.get('Content-Type') || '';
           if (type.indexOf('application/json') !== -1) {
@@ -138,7 +145,6 @@
               else { history.pop(); starters.hidden = false; add('assistant', d.error || 'Something went wrong. Please try again.', 'thinking'); }
             });
           }
-          // Streamed reply: fill the bubble as words arrive.
           var reader = r.body.getReader(), dec = new TextDecoder(), text = '', bubble = null, node = null;
           function pump() {
             return reader.read().then(function (chunk) {
@@ -160,11 +166,41 @@
         .finally(function () { send.disabled = false; input.focus(); });
     }
     form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); });
+    return { focus: function () { input.focus(); } };
+  }
+
+  // Grown-up chats under each episode
+  document.querySelectorAll('.talk').forEach(function (box) {
+    var key = box.dataset.character, name = box.dataset.name;
+    var toggle = box.querySelector('.talk-toggle');
+    var panel = document.createElement('div');
+    panel.className = 'talk-panel'; panel.hidden = true;
+    var pid = 'talk-' + key; panel.id = pid; toggle.setAttribute('aria-controls', pid);
+    box.appendChild(panel);
+    var chat = buildChat(panel, { character: key, name: name, audience: 'general', idBase: pid,
+      greeting: GREETING[key], starters: STARTERS[key], placeholder: 'Ask ' + name + ' a question…',
+      notice: '<strong>For learning and fun.</strong> This is an AI interpretation of ' + name +
+        ', not the real person. It speaks only from the historical record and knows nothing after its own lifetime. It can make mistakes, so check what you learn against real sources. Please don’t share personal information. Nothing you type is saved.' });
     toggle.addEventListener('click', function () {
       var open = toggle.getAttribute('aria-expanded') === 'true';
       toggle.setAttribute('aria-expanded', String(!open)); panel.hidden = open;
-      if (!open) input.focus();
+      if (!open) chat.focus();
     });
+  });
+
+  // Kid Cuts chat: pick a face, then talk
+  document.querySelectorAll('.kidtalk').forEach(function (box) {
+    var area = box.querySelector('.kidtalk-chat'), picks = box.querySelectorAll('.kidtalk-pick');
+    function open(key) {
+      var k = KID[key];
+      picks.forEach(function (p) { p.setAttribute('aria-pressed', String(p.dataset.character === key)); });
+      area.hidden = false;
+      buildChat(area, { character: key, name: k.name, audience: 'kids', idBase: 'kidtalk-' + key,
+        greeting: k.greeting, starters: k.starters, placeholder: 'Ask ' + k.name + ' something…',
+        notice: '<strong>Just for fun and learning!</strong> This is a computer (AI) pretending to be ' + k.full +
+          ' using history books. It is not the real person, and it can make mistakes. Never type your name, school, or where you live. Grown-ups: nothing typed here is saved.' }).focus();
+    }
+    picks.forEach(function (p) { p.addEventListener('click', function () { open(p.dataset.character); }); });
   });
 
   // Gentle reveal on scroll
