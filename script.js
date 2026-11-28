@@ -110,23 +110,39 @@
       '<div class="talk-log" role="log" aria-live="polite"></div>' +
       '<div class="talk-starters"></div>' +
       '<p class="talk-timer" hidden></p>' +
+      '<button class="btn btn-small btn-ghost talk-extend" type="button" hidden>Add 1 more minute</button>' +
+      '<p class="sr-only talk-alert" role="status" aria-live="polite"></p>' +
       '<form class="talk-form"><label class="sr-only" for="' + pid + '-in">Your question for ' + opts.name + '</label>' +
       '<input id="' + pid + '-in" maxlength="' + (opts.audience === 'kids' ? 200 : 500) + '" autocomplete="off" placeholder="' + opts.placeholder + '">' +
       '<button class="btn btn-small" type="submit">Ask</button></form>';
     var log = container.querySelector('.talk-log'), form = container.querySelector('form');
     var input = form.querySelector('input'), send = form.querySelector('button'), starters = container.querySelector('.talk-starters');
     var history = [];
-    var LIMIT = 150, started = 0, timerId = null, busy = false, expired = false;
+    var LIMIT = 150, started = 0, timerId = null, busy = false, expired = false, extensions = 0, warned = false;
     var timerEl = container.querySelector('.talk-timer');
+    var extendBtn = container.querySelector('.talk-extend'), alertEl = container.querySelector('.talk-alert');
+    // WCAG 2.2.1: warn before the limit and let people extend it (up to 10 times).
+    extendBtn.addEventListener('click', function () {
+      if (expired || extensions >= 10) return;
+      extensions++; LIMIT += 60; warned = false; extendBtn.hidden = true;
+      alertEl.textContent = 'One more minute added.'; tick();
+      input.focus();
+    });
     function fmt(sec) { var m = Math.floor(sec / 60), r = sec % 60; return m + ':' + (r < 10 ? '0' : '') + r; }
     function tick() {
       var left = Math.max(0, LIMIT - Math.floor((Date.now() - started) / 1000));
       timerEl.textContent = left > 0 ? fmt(left) + ' left in this chat' : 'Time is up';
       timerEl.classList.toggle('low', left <= 30);
+      if (left <= 20 && left > 0 && !warned) {
+        warned = true;
+        if (extensions < 10) { extendBtn.hidden = false; alertEl.textContent = 'About 20 seconds left in this chat. Choose Add 1 more minute if you need more time.'; }
+        else alertEl.textContent = 'About 20 seconds left in this chat.';
+      }
       if (left <= 0) { clearInterval(timerId); expired = true; if (!busy) finish(); }
     }
     function finish() {
-      input.disabled = true; send.disabled = true; starters.hidden = true;
+      input.disabled = true; send.disabled = true; starters.hidden = true; extendBtn.hidden = true;
+      alertEl.textContent = 'This chat has ended.';
       input.placeholder = 'This chat has ended';
       add('assistant', opts.endText || 'Our time is up. Thank you for talking with me!', 'thinking');
     }
@@ -154,6 +170,8 @@
       add('user', q); history.push({ role: 'user', content: q });
       input.value = ''; send.disabled = true;
       var wait = add('assistant', '', 'thinking typing');
+      wait.setAttribute('aria-label', opts.name + ' is typing');
+      log.setAttribute('aria-busy', 'true');
       fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ character: opts.character, audience: opts.audience, messages: history.slice(-16) }) })
         .then(function (r) {
@@ -183,7 +201,7 @@
           return pump();
         })
         .catch(function () { wait.remove(); history.pop(); add('assistant', 'Could not connect. Please try again.', 'thinking'); })
-        .finally(function () { busy = false; if (expired) { finish(); return; } send.disabled = false; input.focus(); });
+        .finally(function () { log.removeAttribute('aria-busy'); busy = false; if (expired) { finish(); return; } send.disabled = false; input.focus(); });
     }
     form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); });
     return { focus: function () { input.focus(); } };
@@ -201,7 +219,7 @@
       greeting: GREETING[key], starters: STARTERS[key], placeholder: 'Ask ' + name + ' a question…',
       endText: 'Our time together has ended. Thank you for your questions. To keep learning, watch the episode or explore the sources.',
       notice: '<strong>For learning and fun.</strong> This is an AI interpretation of ' + name +
-        ', not the real person. It speaks only from the historical record and knows nothing after its own lifetime. It can make mistakes, so check what you learn against real sources. Please don’t share personal information. Nothing you type is saved.' });
+        ', not the real person. It speaks only from the historical record and knows nothing after its own lifetime. It can make mistakes, so check what you learn against real sources. Please don’t share personal information. Nothing you type is saved. <a href="terms.html">Terms of Use</a> \u00b7 <a href="privacy.html">Privacy</a>' });
     toggle.addEventListener('click', function () {
       var open = toggle.getAttribute('aria-expanded') === 'true';
       toggle.setAttribute('aria-expanded', String(!open)); panel.hidden = open;
@@ -220,7 +238,7 @@
         greeting: k.greeting, starters: k.starters, placeholder: 'Ask ' + k.name + ' something…',
         endText: 'That\u2019s all the time we have today! Thanks for your great questions. You can watch my Kid Cut to learn even more.',
         notice: '<strong>Just for fun and learning!</strong> This is a computer (AI) pretending to be ' + k.full +
-          ' using history books. It is not the real person, and it can make mistakes. Never type your name, school, or where you live. Grown-ups: nothing typed here is saved.' }).focus();
+          ' using history books. It is not the real person, and it can make mistakes. Never type your name, school, or where you live. Grown-ups: nothing typed here is saved. <a href="terms.html">Terms of Use</a> \u00b7 <a href="privacy.html">Privacy</a>' }).focus();
     }
     picks.forEach(function (p) { p.addEventListener('click', function () { open(p.dataset.character); }); });
   });
