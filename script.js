@@ -126,14 +126,35 @@
       starters.hidden = true;
       add('user', q); history.push({ role: 'user', content: q });
       input.value = ''; send.disabled = true;
-      var wait = add('assistant', 'Thinking…', 'thinking');
+      var wait = add('assistant', '', 'thinking typing');
       fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ character: key, messages: history.slice(-16) }) })
-        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
-        .then(function (res) {
-          wait.remove();
-          if (res.ok && res.d.reply) { add('assistant', res.d.reply); history.push({ role: 'assistant', content: res.d.reply }); }
-          else { history.pop(); starters.hidden = false; add('assistant', res.d.error || 'Something went wrong. Please try again.', 'thinking'); }
+        .then(function (r) {
+          var type = r.headers.get('Content-Type') || '';
+          if (type.indexOf('application/json') !== -1) {
+            return r.json().then(function (d) {
+              wait.remove();
+              if (r.ok && d.reply) { add('assistant', d.reply); history.push({ role: 'assistant', content: d.reply }); }
+              else { history.pop(); starters.hidden = false; add('assistant', d.error || 'Something went wrong. Please try again.', 'thinking'); }
+            });
+          }
+          // Streamed reply: fill the bubble as words arrive.
+          var reader = r.body.getReader(), dec = new TextDecoder(), text = '', bubble = null, node = null;
+          function pump() {
+            return reader.read().then(function (chunk) {
+              if (chunk.done) {
+                if (!bubble) { wait.remove(); history.pop(); add('assistant', 'Something went wrong. Please try again.', 'thinking'); }
+                else history.push({ role: 'assistant', content: text });
+                return;
+              }
+              text += dec.decode(chunk.value, { stream: true });
+              if (!bubble) { wait.remove(); bubble = add('assistant', ''); node = bubble.lastChild; }
+              node.nodeValue = text;
+              log.scrollTop = log.scrollHeight;
+              return pump();
+            });
+          }
+          return pump();
         })
         .catch(function () { wait.remove(); history.pop(); add('assistant', 'Could not connect. Please try again.', 'thinking'); })
         .finally(function () { send.disabled = false; input.focus(); });

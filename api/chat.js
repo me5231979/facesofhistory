@@ -128,7 +128,9 @@ export default async function handler(req, res) {
         content: `Character's previous reply (context only):\n${prev || "(none)"}\n\nVisitor's latest message to classify:\n${last}`,
       }],
     });
-    const answerPromise = client.beta.messages.create({
+    // The character's answer streams in, but nothing is sent to the visitor
+    // until the gate approves; text that arrives earlier is held in a buffer.
+    const stream = client.beta.messages.stream({
       model: MODEL,
       max_tokens: 4000,
       betas: ["server-side-fallback-2026-07-01"],
@@ -137,7 +139,18 @@ export default async function handler(req, res) {
       system: systemPromptFor(key),
       messages,
     });
-    answerPromise.catch(() => {}); // avoid an unhandled rejection if the gate returns first
+    const held = [];
+    let sink = null;          // set once the gate approves
+    let sent = 0;
+    const consumed = (async () => {
+      for await (const event of stream) {
+        if (event.type === "content_block_delta" && event.delta.type === "text_delta") {
+          if (sink) { sink(event.delta.text); sent++; } else held.push(event.delta.text);
+        }
+      }
+      return stream.finalMessage();
+    })();
+    consumed.catch(() => {}); // avoid an unhandled rejection if the gate returns first
 
     // Layer 1: scope gate.
     const gate = await gatePromise;
@@ -146,14 +159,21 @@ export default async function handler(req, res) {
       try { verdict = JSON.parse(textOf(gate)).verdict || "unsafe"; } catch { verdict = "unsafe"; }
     }
     if (verdict !== "in_scope") {
+      stream.abort();
       return res.status(200).json({ reply: DEFLECT[key][verdict] || DEFLECT[key].unsafe, gated: true });
     }
 
-    // Layer 2: the character, under its own strict system prompt.
-    const response = await answerPromise;
-    const reply = response.stop_reason === "refusal" ? "" : textOf(response);
-    return res.status(200).json({ reply: reply || DEFLECT[key].unsafe });
+    // Layer 2 approved: stream the character's reply as plain text.
+    res.status(200);
+    res.setHeader("Content-Type", "text/plain; charset=utf-8");
+    res.setHeader("X-Accel-Buffering", "no");
+    for (const t of held) { res.write(t); sent++; }
+    sink = (t) => res.write(t);
+    const final = await consumed;
+    if (!sent || final.stop_reason === "refusal") res.write(sent ? "" : DEFLECT[key].unsafe);
+    return res.end();
   } catch (error) {
+    if (res.headersSent) { try { res.end(); } catch {} return; }
     if (error instanceof Anthropic.RateLimitError) {
       return res.status(429).json({ error: "Lots of people are talking right now. Please try again in a minute." });
     } else if (error instanceof Anthropic.APIError) {
