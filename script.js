@@ -79,6 +79,73 @@
     });
   }
 
+  // "Talk with…" AI character chats. Nothing is stored: the conversation lives only in this page.
+  var STARTERS = {
+    douglass: ['How did you learn to read?', 'How did you escape in 1838?', 'What did you mean about the Fourth of July?'],
+    mudd: ['What happened the night of the knock?', 'Did you know who your patient was?', 'What was life like at Fort Jefferson?'],
+    hannibal: ['Why did you cross the Alps?', 'What happened at Cannae?', 'Why did you hate Rome?']
+  };
+  var GREETING = {
+    douglass: 'Good day. I am Frederick Douglass — or rather, an interpretation of him, drawn from my own writings and the record of my life. What would you like to know?',
+    mudd: 'Good evening. I am Dr. Samuel Mudd — an interpretation drawn from the record of my life and trial. Ask what you wish, and I will tell you what is known.',
+    hannibal: 'I am Hannibal of Carthage — or an interpretation of him. Know that most of what is told of me comes from my enemies, the Romans. Ask, and I will answer.'
+  };
+  document.querySelectorAll('.talk').forEach(function (box) {
+    var key = box.dataset.character, name = box.dataset.name;
+    var toggle = box.querySelector('.talk-toggle');
+    var panel = document.createElement('div');
+    panel.className = 'talk-panel'; panel.hidden = true;
+    var pid = 'talk-' + key; panel.id = pid; toggle.setAttribute('aria-controls', pid);
+    panel.innerHTML =
+      '<p class="talk-notice"><strong>For learning and fun.</strong> This is an AI interpretation of ' + name +
+      ', not the real person. It speaks only from the historical record and knows nothing after its own lifetime. It can make mistakes, so check what you learn against real sources. Please don’t share personal information. Nothing you type is saved.</p>' +
+      '<div class="talk-log" role="log" aria-live="polite"></div>' +
+      '<div class="talk-starters"></div>' +
+      '<form class="talk-form"><label class="sr-only" for="' + pid + '-in">Your question for ' + name + '</label>' +
+      '<input id="' + pid + '-in" maxlength="500" autocomplete="off" placeholder="Ask ' + name + ' a question…">' +
+      '<button class="btn btn-small" type="submit">Ask</button></form>';
+    box.appendChild(panel);
+    var log = panel.querySelector('.talk-log'), form = panel.querySelector('form');
+    var input = form.querySelector('input'), send = form.querySelector('button'), starters = panel.querySelector('.talk-starters');
+    var history = [];
+    function add(role, text, cls) {
+      var el = document.createElement('div');
+      el.className = 'talk-msg ' + (role === 'user' ? 'from-you' : 'from-them') + (cls ? ' ' + cls : '');
+      if (role !== 'user') { var who = document.createElement('span'); who.className = 'who'; who.textContent = name + ' (AI)'; el.appendChild(who); }
+      el.appendChild(document.createTextNode(text));
+      log.appendChild(el); log.scrollTop = log.scrollHeight; return el;
+    }
+    add('assistant', GREETING[key]);
+    (STARTERS[key] || []).forEach(function (q) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = q;
+      b.addEventListener('click', function () { ask(q); });
+      starters.appendChild(b);
+    });
+    function ask(q) {
+      q = (q || '').trim(); if (!q || send.disabled) return;
+      starters.hidden = true;
+      add('user', q); history.push({ role: 'user', content: q });
+      input.value = ''; send.disabled = true;
+      var wait = add('assistant', 'Thinking…', 'thinking');
+      fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ character: key, messages: history.slice(-16) }) })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          wait.remove();
+          if (res.ok && res.d.reply) { add('assistant', res.d.reply); history.push({ role: 'assistant', content: res.d.reply }); }
+          else { history.pop(); starters.hidden = false; add('assistant', res.d.error || 'Something went wrong. Please try again.', 'thinking'); }
+        })
+        .catch(function () { wait.remove(); history.pop(); add('assistant', 'Could not connect. Please try again.', 'thinking'); })
+        .finally(function () { send.disabled = false; input.focus(); });
+    }
+    form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); });
+    toggle.addEventListener('click', function () {
+      var open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open)); panel.hidden = open;
+      if (!open) input.focus();
+    });
+  });
+
   // Gentle reveal on scroll
   var items = document.querySelectorAll('.section-head, .episode, .more-coming, .mv-card, .values li, .stat, .steps li, .disclosure, .callout, .purpose, .lineup-card, .kc-steps li, .kc-compare, .kc-note');
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
