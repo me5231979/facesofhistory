@@ -114,10 +114,11 @@ export default async function handler(req, res) {
   }
 
   try {
-    // Layer 1: scope gate on the latest visitor message (with the previous reply for context).
+    // Both layers run at the same time for speed. The character's answer is only
+    // released if the scope gate approves the visitor's message.
     const last = messages[messages.length - 1].content;
     const prev = messages.length > 1 ? messages[messages.length - 2].content : "";
-    const gate = await client.messages.create({
+    const gatePromise = client.messages.create({
       model: MODEL,
       max_tokens: 1024,
       output_config: { effort: "low", format: { type: "json_schema", schema: GATE_SCHEMA } },
@@ -127,6 +128,19 @@ export default async function handler(req, res) {
         content: `Character's previous reply (context only):\n${prev || "(none)"}\n\nVisitor's latest message to classify:\n${last}`,
       }],
     });
+    const answerPromise = client.beta.messages.create({
+      model: MODEL,
+      max_tokens: 4000,
+      betas: ["server-side-fallback-2026-07-01"],
+      fallbacks: "default",
+      output_config: { effort: "low" },
+      system: systemPromptFor(key),
+      messages,
+    });
+    answerPromise.catch(() => {}); // avoid an unhandled rejection if the gate returns first
+
+    // Layer 1: scope gate.
+    const gate = await gatePromise;
     let verdict = "unsafe";
     if (gate.stop_reason !== "refusal") {
       try { verdict = JSON.parse(textOf(gate)).verdict || "unsafe"; } catch { verdict = "unsafe"; }
@@ -136,15 +150,7 @@ export default async function handler(req, res) {
     }
 
     // Layer 2: the character, under its own strict system prompt.
-    const response = await client.beta.messages.create({
-      model: MODEL,
-      max_tokens: 4000,
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
-      output_config: { effort: "medium" },
-      system: systemPromptFor(key),
-      messages,
-    });
+    const response = await answerPromise;
     const reply = response.stop_reason === "refusal" ? "" : textOf(response);
     return res.status(200).json({ reply: reply || DEFLECT[key].unsafe });
   } catch (error) {
