@@ -46,14 +46,14 @@ New recommendations, in priority order:
 - **May:** Charles Lindbergh (anniversary is May 20–21)
 - **September–October:** Benedict Arnold (Saratoga)
 - **October:** Chief Joseph (anniversary is Oct 5)
-- **Anytime:** Douglass, Jefferson, Caesar and Cleopatra (as a pair), Earhart, Tubman, Smalls, Joan of Arc, Mansa Musa
+- **Anytime:** Douglass, Jefferson, Caesar and Cleopatra (as a pair), Sacagawea, Tubman, Smalls, Joan of Arc, Mansa Musa
 
 ## Website hero sets
 
 The homepage hero shows three faces at a time and rotates through three sets:
 
 1. **On the channel now:** Mudd, Hannibal, Douglass
-2. **Planned next:** Jefferson, Caesar, Earhart
+2. **Planned next:** Jefferson, Caesar, Sacagawea
 3. **From this research:** Tubman, Benedict Arnold, Cleopatra
 
 ---
