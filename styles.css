@@ -668,3 +668,9 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
 
 .talk-msg.from-them .who { display: flex; align-items: center; }
+
+.talk-timer { margin: 6px 0 0; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sage); text-align: right; }
+.talk-timer.low { color: var(--copper-light); }
+.kidtalk-chat .talk-timer { color: #5b6b65; }
+.kidtalk-chat .talk-timer.low { color: var(--kc-coral); }
+.talk-form input:disabled { opacity: .55; }

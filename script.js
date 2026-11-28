@@ -109,12 +109,31 @@
       '<p class="talk-notice">' + opts.notice + '</p>' +
       '<div class="talk-log" role="log" aria-live="polite"></div>' +
       '<div class="talk-starters"></div>' +
+      '<p class="talk-timer" hidden></p>' +
       '<form class="talk-form"><label class="sr-only" for="' + pid + '-in">Your question for ' + opts.name + '</label>' +
       '<input id="' + pid + '-in" maxlength="' + (opts.audience === 'kids' ? 200 : 500) + '" autocomplete="off" placeholder="' + opts.placeholder + '">' +
       '<button class="btn btn-small" type="submit">Ask</button></form>';
     var log = container.querySelector('.talk-log'), form = container.querySelector('form');
     var input = form.querySelector('input'), send = form.querySelector('button'), starters = container.querySelector('.talk-starters');
     var history = [];
+    var LIMIT = 150, started = 0, timerId = null, busy = false, expired = false;
+    var timerEl = container.querySelector('.talk-timer');
+    function fmt(sec) { var m = Math.floor(sec / 60), r = sec % 60; return m + ':' + (r < 10 ? '0' : '') + r; }
+    function tick() {
+      var left = Math.max(0, LIMIT - Math.floor((Date.now() - started) / 1000));
+      timerEl.textContent = left > 0 ? fmt(left) + ' left in this chat' : 'Time is up';
+      timerEl.classList.toggle('low', left <= 30);
+      if (left <= 0) { clearInterval(timerId); expired = true; if (!busy) finish(); }
+    }
+    function finish() {
+      input.disabled = true; send.disabled = true; starters.hidden = true;
+      input.placeholder = 'This chat has ended';
+      add('assistant', opts.endText || 'Our time is up. Thank you for talking with me!', 'thinking');
+    }
+    function startTimer() {
+      if (started) return;
+      started = Date.now(); timerEl.hidden = false; tick(); timerId = setInterval(tick, 1000);
+    }
     function add(role, text, cls) {
       var el = document.createElement('div');
       el.className = 'talk-msg ' + (role === 'user' ? 'from-you' : 'from-them') + (cls ? ' ' + cls : '');
@@ -129,7 +148,8 @@
       starters.appendChild(b);
     });
     function ask(q) {
-      q = (q || '').trim(); if (!q || send.disabled) return;
+      q = (q || '').trim(); if (!q || send.disabled || expired) return;
+      startTimer(); busy = true;
       starters.hidden = true;
       add('user', q); history.push({ role: 'user', content: q });
       input.value = ''; send.disabled = true;
@@ -163,7 +183,7 @@
           return pump();
         })
         .catch(function () { wait.remove(); history.pop(); add('assistant', 'Could not connect. Please try again.', 'thinking'); })
-        .finally(function () { send.disabled = false; input.focus(); });
+        .finally(function () { busy = false; if (expired) { finish(); return; } send.disabled = false; input.focus(); });
     }
     form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); });
     return { focus: function () { input.focus(); } };
@@ -179,6 +199,7 @@
     box.appendChild(panel);
     var chat = buildChat(panel, { character: key, name: name, audience: 'general', idBase: pid, avatar: box.dataset.avatar,
       greeting: GREETING[key], starters: STARTERS[key], placeholder: 'Ask ' + name + ' a question…',
+      endText: 'Our time together has ended. Thank you for your questions. To keep learning, watch the episode or explore the sources.',
       notice: '<strong>For learning and fun.</strong> This is an AI interpretation of ' + name +
         ', not the real person. It speaks only from the historical record and knows nothing after its own lifetime. It can make mistakes, so check what you learn against real sources. Please don’t share personal information. Nothing you type is saved.' });
     toggle.addEventListener('click', function () {
@@ -197,6 +218,7 @@
       area.hidden = false;
       buildChat(area, { character: key, name: k.name, audience: 'kids', idBase: 'kidtalk-' + key, avatar: 'assets/img/kid-avatar-' + key + '.jpg',
         greeting: k.greeting, starters: k.starters, placeholder: 'Ask ' + k.name + ' something…',
+        endText: 'That\u2019s all the time we have today! Thanks for your great questions. You can watch my Kid Cut to learn even more.',
         notice: '<strong>Just for fun and learning!</strong> This is a computer (AI) pretending to be ' + k.full +
           ' using history books. It is not the real person, and it can make mistakes. Never type your name, school, or where you live. Grown-ups: nothing typed here is saved.' }).focus();
     }
