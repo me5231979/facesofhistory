@@ -230,7 +230,7 @@
       greeting: GREETING[key], starters: STARTERS[key], placeholder: 'Ask ' + name + ' a question…',
       endText: 'Our time together has ended. Thank you for your questions. To keep learning, watch the episode or explore the sources.',
       notice: '<strong>For learning and fun.</strong> This is an AI interpretation of ' + name +
-        ', not the real person. It speaks only from the historical record and knows nothing after its own lifetime. It can make mistakes, so check what you learn against real sources. Please don’t share personal information. We don\u2019t save your chats; your questions are sent to our AI provider only to create replies. <a href="terms.html">Terms of Use</a> \u00b7 <a href="privacy.html">Privacy</a>' });
+        ', not the real person. It speaks only from the historical record and knows nothing after its own lifetime. It can make mistakes, so check what you learn against real sources. Please don’t share personal information. We don\u2019t save your chats; your questions are sent to our AI provider only to create replies. <a href="/terms">Terms of Use</a> \u00b7 <a href="/privacy">Privacy</a>' });
     // Neutral age question (COPPA, mixed-audience site). The answer stays on this device.
     function showGate() {
       var status = getAge();
@@ -241,7 +241,9 @@
           '<button class="btn btn-small" type="button">Go to Kid Cuts</button>';
         gate.querySelector('button').addEventListener('click', function () {
           var pick = document.querySelector('.kidtalk-pick[data-character="' + key + '"]');
-          document.getElementById('kid-cuts').scrollIntoView({ behavior: 'smooth' });
+          var kc = document.getElementById('kid-cuts');
+          if (!kc) { location.href = '/kid-cuts#talk=' + key; return; }
+          kc.scrollIntoView({ behavior: 'smooth' });
           if (pick) setTimeout(function () { pick.click(); }, 400);
         });
         return gate.querySelector('button').focus();
@@ -283,10 +285,12 @@
         greeting: k.greeting, starters: k.starters, placeholder: 'Ask ' + k.name + ' something…',
         endText: 'That\u2019s all the time we have today! Thanks for your great questions. You can watch my Kid Cut to learn even more.',
         notice: '<strong>Just for fun and learning!</strong> This is a computer (AI) pretending to be ' + k.full +
-          ' using history books. It is not the real person, and it can make mistakes. Kids choose from ready-made questions, so nothing you type is collected. Grown-ups: we don\u2019t save chats. <a href="terms.html">Terms of Use</a> \u00b7 <a href="privacy.html">Privacy</a>' }).focus();
+          ' using history books. It is not the real person, and it can make mistakes. Kids choose from ready-made questions, so nothing you type is collected. Grown-ups: we don\u2019t save chats. <a href="/terms">Terms of Use</a> \u00b7 <a href="/privacy">Privacy</a>' }).focus();
       }).catch(function () { area.innerHTML = '<p class="talk-notice">Sorry, the questions could not load. Please try again.</p>'; });
     }
     picks.forEach(function (p) { p.addEventListener('click', function () { open(p.dataset.character); }); });
+    var m = /^#talk=(\w+)$/.exec(location.hash);
+    if (m && KID[m[1]]) { box.scrollIntoView(); open(m[1]); }
   });
 
   // Gentle reveal on scroll
