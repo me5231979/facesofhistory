@@ -118,7 +118,7 @@
     function add(role, text, cls) {
       var el = document.createElement('div');
       el.className = 'talk-msg ' + (role === 'user' ? 'from-you' : 'from-them') + (cls ? ' ' + cls : '');
-      if (role !== 'user') { var who = document.createElement('span'); who.className = 'who'; who.textContent = opts.name + ' (AI)'; el.appendChild(who); }
+      if (role !== 'user') { var who = document.createElement('span'); who.className = 'who'; if (opts.avatar) { var av = document.createElement('img'); av.src = opts.avatar; av.alt = ''; av.className = 'who-face'; who.appendChild(av); } who.appendChild(document.createTextNode(opts.name + ' (AI)')); el.appendChild(who); }
       el.appendChild(document.createTextNode(text));
       log.appendChild(el); log.scrollTo({ top: log.scrollHeight, behavior: 'smooth' }); return el;
     }
@@ -177,7 +177,7 @@
     panel.className = 'talk-panel'; panel.hidden = true;
     var pid = 'talk-' + key; panel.id = pid; toggle.setAttribute('aria-controls', pid);
     box.appendChild(panel);
-    var chat = buildChat(panel, { character: key, name: name, audience: 'general', idBase: pid,
+    var chat = buildChat(panel, { character: key, name: name, audience: 'general', idBase: pid, avatar: box.dataset.avatar,
       greeting: GREETING[key], starters: STARTERS[key], placeholder: 'Ask ' + name + ' a question…',
       notice: '<strong>For learning and fun.</strong> This is an AI interpretation of ' + name +
         ', not the real person. It speaks only from the historical record and knows nothing after its own lifetime. It can make mistakes, so check what you learn against real sources. Please don’t share personal information. Nothing you type is saved.' });
@@ -195,7 +195,7 @@
       var k = KID[key];
       picks.forEach(function (p) { p.setAttribute('aria-pressed', String(p.dataset.character === key)); });
       area.hidden = false;
-      buildChat(area, { character: key, name: k.name, audience: 'kids', idBase: 'kidtalk-' + key,
+      buildChat(area, { character: key, name: k.name, audience: 'kids', idBase: 'kidtalk-' + key, avatar: 'assets/img/kid-avatar-' + key + '.jpg',
         greeting: k.greeting, starters: k.starters, placeholder: 'Ask ' + k.name + ' something…',
         notice: '<strong>Just for fun and learning!</strong> This is a computer (AI) pretending to be ' + k.full +
           ' using history books. It is not the real person, and it can make mistakes. Never type your name, school, or where you live. Grown-ups: nothing typed here is saved.' }).focus();

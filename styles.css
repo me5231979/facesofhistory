@@ -347,6 +347,9 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .talk-toggle:focus-visible { outline: 2px solid var(--copper-light); outline-offset: -2px; }
 .talk-toggle strong { display: block; font-family: var(--serif); font-size: 1.25rem; font-weight: 600; }
 .talk-toggle small { display: block; color: var(--sage); font-size: 0.875rem; }
+.talk-face { flex: 0 0 auto; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid var(--copper); }
+.who-face { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; vertical-align: middle; margin-right: 8px; border: 1px solid var(--copper); }
+.talk-msg.from-them .who { display: flex; align-items: center; }
 .talk-icon { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%; background: var(--copper); position: relative; }
 .talk-icon::before { content: ""; position: absolute; left: 11px; top: 12px; width: 18px; height: 13px; border-radius: 4px; background: var(--bone); }
 .talk-icon::after { content: ""; position: absolute; left: 14px; top: 24px; border: 5px solid transparent; border-top-color: var(--bone); border-left-color: var(--bone); }
@@ -438,6 +441,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .kidcuts .episode-sub { color: var(--copper); }
 .kidcuts .video, .kidcuts .episode-media img { border-radius: 12px; }
 .kidcuts .text-link { color: var(--copper); }
+.tag-kid-soon { border-color: var(--kc-mustard) !important; color: var(--kc-ink) !important; background: rgba(226,180,75,.35) !important; }
 .tag-kid { border-color: var(--kc-teal) !important; color: #fff !important; background: var(--kc-teal) !important; }
 .kc-compare {
   border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
@@ -662,3 +666,5 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+.talk-msg.from-them .who { display: flex; align-items: center; }
