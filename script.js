@@ -112,7 +112,7 @@
       '<p class="talk-timer" hidden></p>' +
       '<button class="btn btn-small btn-ghost talk-extend" type="button" hidden>Add 1 more minute</button>' +
       '<p class="sr-only talk-alert" role="status" aria-live="polite"></p>' +
-      '<form class="talk-form"><label class="sr-only" for="' + pid + '-in">Your question for ' + opts.name + '</label>' +
+      (opts.bank ? '<form class="talk-form" hidden>' : '<form class="talk-form">') + '<label class="sr-only" for="' + pid + '-in">Your question for ' + opts.name + '</label>' +
       '<input id="' + pid + '-in" maxlength="' + (opts.audience === 'kids' ? 200 : 500) + '" autocomplete="off" placeholder="' + opts.placeholder + '">' +
       '<button class="btn btn-small" type="submit">Ask</button></form>';
     var log = container.querySelector('.talk-log'), form = container.querySelector('form');
@@ -158,13 +158,21 @@
       log.appendChild(el); log.scrollTo({ top: log.scrollHeight, behavior: 'smooth' }); return el;
     }
     add('assistant', opts.greeting);
-    (opts.starters || []).forEach(function (q) {
-      var b = document.createElement('button'); b.type = 'button'; b.textContent = q;
-      b.addEventListener('click', function () { ask(q); });
-      starters.appendChild(b);
-    });
-    function ask(q) {
-      q = (q || '').trim(); if (!q || send.disabled || expired) return;
+    var asked = {};
+    function renderStarters() {
+      starters.innerHTML = '';
+      var list = opts.bank ? opts.bank.filter(function (q) { return !asked[q.id]; }).slice(0, 3) : (opts.starters || []).map(function (t) { return { text: t }; });
+      if (opts.bank && !list.length) { var done = document.createElement('p'); done.className = 'talk-done'; done.textContent = 'You asked all of my questions. Great job!'; starters.appendChild(done); }
+      list.forEach(function (q) {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = q.text;
+        b.addEventListener('click', function () { ask(q.text, q.id); });
+        starters.appendChild(b);
+      });
+    }
+    renderStarters();
+    function ask(q, qid) {
+      q = (q || '').trim(); if (!q || send.disabled || expired || busy) return;
+      if (opts.bank) { if (qid === undefined) return; asked[qid] = true; }
       startTimer(); busy = true;
       starters.hidden = true;
       add('user', q); history.push({ role: 'user', content: q });
@@ -173,7 +181,7 @@
       wait.setAttribute('aria-label', opts.name + ' is typing');
       log.setAttribute('aria-busy', 'true');
       fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ character: opts.character, audience: opts.audience, messages: history.slice(-16) }) })
+        body: JSON.stringify(opts.bank ? { character: opts.character, audience: 'kids', question: qid } : { character: opts.character, audience: opts.audience, messages: history.slice(-16) }) })
         .then(function (r) {
           var type = r.headers.get('Content-Type') || '';
           if (type.indexOf('application/json') !== -1) {
@@ -201,10 +209,11 @@
           return pump();
         })
         .catch(function () { wait.remove(); history.pop(); add('assistant', 'Could not connect. Please try again.', 'thinking'); })
-        .finally(function () { log.removeAttribute('aria-busy'); busy = false; if (expired) { finish(); return; } send.disabled = false; input.focus(); });
+        .finally(function () { log.removeAttribute('aria-busy'); busy = false; if (expired) { finish(); return; } send.disabled = false;
+          if (opts.bank) { renderStarters(); starters.hidden = false; var first = starters.querySelector('button'); if (first) first.focus(); } else input.focus(); });
     }
     form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); });
-    return { focus: function () { input.focus(); } };
+    return { focus: function () { var t = opts.bank ? starters.querySelector('button') : input; if (t) t.focus(); } };
   }
 
   // Grown-up chats under each episode
@@ -234,11 +243,14 @@
       var k = KID[key];
       picks.forEach(function (p) { p.setAttribute('aria-pressed', String(p.dataset.character === key)); });
       area.hidden = false;
-      buildChat(area, { character: key, name: k.name, audience: 'kids', idBase: 'kidtalk-' + key, avatar: 'assets/img/kid-avatar-' + key + '.jpg',
+      area.innerHTML = '<p class="talk-notice">Loading questions…</p>';
+      fetch('/api/chat?kids=' + key).then(function (r) { return r.json(); }).then(function (d) {
+      buildChat(area, { bank: d.questions || [], character: key, name: k.name, audience: 'kids', idBase: 'kidtalk-' + key, avatar: 'assets/img/kid-avatar-' + key + '.jpg',
         greeting: k.greeting, starters: k.starters, placeholder: 'Ask ' + k.name + ' something…',
         endText: 'That\u2019s all the time we have today! Thanks for your great questions. You can watch my Kid Cut to learn even more.',
         notice: '<strong>Just for fun and learning!</strong> This is a computer (AI) pretending to be ' + k.full +
-          ' using history books. It is not the real person, and it can make mistakes. Never type your name, school, or where you live. Grown-ups: we don\u2019t save chats; questions go to our AI provider only to create replies. <a href="terms.html">Terms of Use</a> \u00b7 <a href="privacy.html">Privacy</a>' }).focus();
+          ' using history books. It is not the real person, and it can make mistakes. Kids choose from ready-made questions, so nothing you type is collected. Grown-ups: we don\u2019t save chats. <a href="terms.html">Terms of Use</a> \u00b7 <a href="privacy.html">Privacy</a>' }).focus();
+      }).catch(function () { area.innerHTML = '<p class="talk-notice">Sorry, the questions could not load. Please try again.</p>'; });
     }
     picks.forEach(function (p) { p.addEventListener('click', function () { open(p.dataset.character); }); });
   });

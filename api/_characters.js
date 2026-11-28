@@ -120,3 +120,44 @@ export function systemPromptFor(key, audience = "general") {
     .replaceAll("{NAME}", c.name)
     .trim();
 }
+
+// Kid Cuts: children can only pick from these questions (no free typing),
+// so the chat never collects anything a child types.
+export const KID_QUESTIONS = {
+  mudd: [
+    "What was it like being a country doctor long ago?",
+    "Who knocked on your door that night?",
+    "What did you do to help the man with the broken leg?",
+    "Did you know who your patient was?",
+    "Why did the judges send you to prison?",
+    "What was the fort on the island like?",
+    "How did you help people when they got sick at the fort?",
+    "How did you finally get to go home?",
+    "What was your farm in Maryland like?",
+    "What do people still wonder about your story?",
+  ],
+  hannibal: [
+    "How did elephants climb the Alps?",
+    "Where is Carthage?",
+    "Why did you want to go to Italy?",
+    "What was it like being a general?",
+    "What promise did you make when you were a boy?",
+    "How cold was it in the mountains?",
+    "How do we know about you today?",
+    "What happened at the end of the war?",
+    "Did any elephants make it?",
+    "What was your army like?",
+  ],
+  douglass: [
+    "How did you learn to read?",
+    "How did you become free?",
+    "What was your newspaper about?",
+    "What was it like being a speaker?",
+    "Who was Anna Murray?",
+    "Why did you write books about your life?",
+    "Did you ever meet President Lincoln?",
+    "What did you think everyone deserved?",
+    "Why was reading so important to you?",
+    "What was your favorite book as a boy?",
+  ],
+};

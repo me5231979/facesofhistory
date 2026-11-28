@@ -6,7 +6,7 @@
 //      deflection and never reach the character model.
 //   2. The character's system prompt (lib/characters.js) enforces the same rules again.
 import Anthropic from "@anthropic-ai/sdk";
-import { CHARACTERS, systemPromptFor } from "./_characters.js";
+import { CHARACTERS, KID_QUESTIONS, systemPromptFor } from "./_characters.js";
 
 const MODEL = "claude-opus-5-5";
 const MAX_TURNS = 16;          // total messages kept from the conversation
@@ -118,6 +118,14 @@ function textOf(response) {
 
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
+  // GET /api/chat?kids=<character> returns the fixed Kid Cuts question list.
+  if (req.method === "GET") {
+    const url = new URL(req.url, "http://local");
+    const list = KID_QUESTIONS[url.searchParams.get("kids")];
+    if (!list) return res.status(404).json({ error: "Unknown character." });
+    res.setHeader("Cache-Control", "public, max-age=300");
+    return res.status(200).json({ questions: list.map((text, id) => ({ id, text })) });
+  }
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
   const ip = (req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
@@ -132,8 +140,17 @@ export default async function handler(req, res) {
 
   const audience = body.audience === "kids" ? "kids" : "general";
   const deflect = audience === "kids" ? KID_DEFLECT : DEFLECT;
-  const messages = cleanMessages(body.messages);
-  if (!messages) return res.status(400).json({ error: `Please send a question under ${MAX_CHARS} characters.` });
+  const kids = audience === "kids";
+  let messages;
+  if (kids) {
+    // Kid Cuts never accepts free text: only an approved question number.
+    const q = (KID_QUESTIONS[key] || [])[Number.isInteger(body.question) ? body.question : -1];
+    if (!q) return res.status(400).json({ error: "Please pick one of the questions." });
+    messages = [{ role: "user", content: q }];
+  } else {
+    messages = cleanMessages(body.messages);
+    if (!messages) return res.status(400).json({ error: `Please send a question under ${MAX_CHARS} characters.` });
+  }
 
   if (!process.env.ANTHROPIC_API_KEY) {
     return res.status(503).json({ error: "This feature isn't switched on yet." });
@@ -144,7 +161,8 @@ export default async function handler(req, res) {
     // released if the scope gate approves the visitor's message.
     const last = messages[messages.length - 1].content;
     const prev = messages.length > 1 ? messages[messages.length - 2].content : "";
-    const gatePromise = client.messages.create({
+    // Kid Cuts questions are pre-approved, so they skip the screen.
+    const gatePromise = kids ? Promise.resolve(null) : client.messages.create({
       model: MODEL,
       max_tokens: 1024,
       output_config: { effort: "low", format: { type: "json_schema", schema: GATE_SCHEMA } },
@@ -180,8 +198,8 @@ export default async function handler(req, res) {
 
     // Layer 1: scope gate.
     const gate = await gatePromise;
-    let verdict = "unsafe";
-    if (gate.stop_reason !== "refusal") {
+    let verdict = kids ? "in_scope" : "unsafe";
+    if (!kids && gate.stop_reason !== "refusal") {
       try { verdict = JSON.parse(textOf(gate)).verdict || "unsafe"; } catch { verdict = "unsafe"; }
     }
     if (verdict !== "in_scope") {

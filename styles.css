@@ -718,3 +718,5 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .kidtalk-pick span { overflow-wrap: anywhere; }
 @media (max-width: 380px) { .kidtalk-picks { grid-template-columns: 1fr; } .kidtalk-pick { display: flex; align-items: center; gap: 12px; text-align: left; } .kidtalk-pick img { margin: 0; width: 56px; height: 56px; } }
 .stat-num { white-space: normal; }
+.talk-done { margin: 0; font-weight: 600; color: var(--kc-ink); }
+.talk-form[hidden] { display: none; }
