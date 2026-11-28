@@ -1,4 +1,4 @@
-// Faces of History — small progressive enhancements
+// Faces of History: small progressive enhancements
 (function () {
   // Mobile navigation
   var toggle = document.querySelector('.nav-toggle');
@@ -86,9 +86,9 @@
     hannibal: ['Why did you cross the Alps?', 'What happened at Cannae?', 'Why did you hate Rome?']
   };
   var GREETING = {
-    douglass: 'Good day. I am Frederick Douglass — or rather, an interpretation of him, drawn from my own writings and the record of my life. What would you like to know?',
-    mudd: 'Good evening. I am Dr. Samuel Mudd — an interpretation drawn from the record of my life and trial. Ask what you wish, and I will tell you what is known.',
-    hannibal: 'I am Hannibal of Carthage — or an interpretation of him. Know that most of what is told of me comes from my enemies, the Romans. Ask, and I will answer.'
+    douglass: 'Good day. I am Frederick Douglass, or rather, an interpretation of him, drawn from my own writings and the record of my life. What would you like to know?',
+    mudd: 'Good evening. I am Dr. Samuel Mudd, or an interpretation drawn from the record of my life and trial. Ask what you wish, and I will tell you what is known.',
+    hannibal: 'I am Hannibal of Carthage, or an interpretation of him. Know that most of what is told of me comes from my enemies, the Romans. Ask, and I will answer.'
   };
   document.querySelectorAll('.talk').forEach(function (box) {
     var key = box.dataset.character, name = box.dataset.name;
