@@ -219,7 +219,7 @@
       greeting: GREETING[key], starters: STARTERS[key], placeholder: 'Ask ' + name + ' a question…',
       endText: 'Our time together has ended. Thank you for your questions. To keep learning, watch the episode or explore the sources.',
       notice: '<strong>For learning and fun.</strong> This is an AI interpretation of ' + name +
-        ', not the real person. It speaks only from the historical record and knows nothing after its own lifetime. It can make mistakes, so check what you learn against real sources. Please don’t share personal information. Nothing you type is saved. <a href="terms.html">Terms of Use</a> \u00b7 <a href="privacy.html">Privacy</a>' });
+        ', not the real person. It speaks only from the historical record and knows nothing after its own lifetime. It can make mistakes, so check what you learn against real sources. Please don’t share personal information. We don\u2019t save your chats; your questions are sent to our AI provider only to create replies. <a href="terms.html">Terms of Use</a> \u00b7 <a href="privacy.html">Privacy</a>' });
     toggle.addEventListener('click', function () {
       var open = toggle.getAttribute('aria-expanded') === 'true';
       toggle.setAttribute('aria-expanded', String(!open)); panel.hidden = open;
@@ -238,7 +238,7 @@
         greeting: k.greeting, starters: k.starters, placeholder: 'Ask ' + k.name + ' something…',
         endText: 'That\u2019s all the time we have today! Thanks for your great questions. You can watch my Kid Cut to learn even more.',
         notice: '<strong>Just for fun and learning!</strong> This is a computer (AI) pretending to be ' + k.full +
-          ' using history books. It is not the real person, and it can make mistakes. Never type your name, school, or where you live. Grown-ups: nothing typed here is saved. <a href="terms.html">Terms of Use</a> \u00b7 <a href="privacy.html">Privacy</a>' }).focus();
+          ' using history books. It is not the real person, and it can make mistakes. Never type your name, school, or where you live. Grown-ups: we don\u2019t save chats; questions go to our AI provider only to create replies. <a href="terms.html">Terms of Use</a> \u00b7 <a href="privacy.html">Privacy</a>' }).focus();
     }
     picks.forEach(function (p) { p.addEventListener('click', function () { open(p.dataset.character); }); });
   });

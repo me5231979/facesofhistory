@@ -6,7 +6,7 @@
 //      deflection and never reach the character model.
 //   2. The character's system prompt (lib/characters.js) enforces the same rules again.
 import Anthropic from "@anthropic-ai/sdk";
-import { CHARACTERS, systemPromptFor } from "../lib/characters.js";
+import { CHARACTERS, systemPromptFor } from "./_characters.js";
 
 const MODEL = "claude-opus-5-5";
 const MAX_TURNS = 16;          // total messages kept from the conversation
