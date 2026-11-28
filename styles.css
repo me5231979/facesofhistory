@@ -360,8 +360,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   padding: 10px 14px; margin: 0 0 16px; border-radius: 0 4px 4px 0;
 }
 .talk-notice strong { color: var(--bone); }
-.talk-log { display: flex; flex-direction: column; gap: 12px; height: clamp(240px, 42vh, 400px); overflow-y: auto; overscroll-behavior: contain; padding: 4px 8px 8px 2px; scrollbar-width: thin; scrollbar-color: var(--copper) transparent; }
-.talk-log > :first-child { margin-top: auto; }
+.talk-log { display: flex; flex-direction: column; gap: 12px; max-height: min(340px, 45vh); overflow-y: auto; overscroll-behavior: contain; padding: 4px 8px 8px 2px; scrollbar-width: thin; scrollbar-color: var(--copper) transparent; }
 .talk-msg { max-width: 85%; padding: 12px 16px; border-radius: 14px; font-size: 0.9875rem; line-height: 1.6; white-space: pre-wrap; }
 .talk-msg.from-them { align-self: flex-start; background: var(--ink-raised); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
 .talk-msg.from-them .who { display: block; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--copper-light); margin-bottom: 4px; }
