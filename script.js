@@ -113,7 +113,7 @@
       el.className = 'talk-msg ' + (role === 'user' ? 'from-you' : 'from-them') + (cls ? ' ' + cls : '');
       if (role !== 'user') { var who = document.createElement('span'); who.className = 'who'; who.textContent = name + ' (AI)'; el.appendChild(who); }
       el.appendChild(document.createTextNode(text));
-      log.appendChild(el); log.scrollTop = log.scrollHeight; return el;
+      log.appendChild(el); log.scrollTo({ top: log.scrollHeight, behavior: 'smooth' }); return el;
     }
     add('assistant', GREETING[key]);
     (STARTERS[key] || []).forEach(function (q) {
