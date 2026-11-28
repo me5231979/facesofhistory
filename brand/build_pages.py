@@ -231,12 +231,13 @@ d = ('Hannibal crossing the Alps in 218 BC: how Carthage\'s general marched an a
 page(p, 'Hannibal Crossing the Alps | Faces of History', d, 'hannibal-thumb.jpg',
      article_ld(p, 'The Pass: Hannibal Crosses the Alps', d, 'hannibal-thumb.jpg', 'Hannibal',
                 'https://en.wikipedia.org/wiki/Hannibal', c), c,
-     'Episode 02 · In production', 'Hannibal Crossing the Alps: The Pass',
+     'Episode 02 · Now playing', 'Hannibal Crossing the Alps: The Pass',
      'In 218 BC, the Carthaginian general Hannibal led an army of soldiers, horses, and war elephants over the Alps and into Italy, '
      'carrying the Second Punic War to Rome\'s doorstep. This episode is about the man who decided the mountains were a road.',
-     still('hannibal-thumb', "Thumbnail: 'The Pass: Hannibal Crosses the Alps', an engraved-style Hannibal in a red cloak above a column of soldiers and an elephant on a snowy mountain path."),
+     video('nBJs__8dEqE', 'The Pass: Hannibal Crosses the Alps', 'hannibal-thumb',
+           "Thumbnail: 'The Pass: Hannibal Crosses the Alps', an engraved-style Hannibal in a red cloak above a column of soldiers and an elephant on a snowy mountain path."),
      f'''
-        <p class="note">The full episode is in production. <a href="{YT}?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a> to see it first. The Alpine scene is evocative, not a claim about the exact route.</p>
+        <p class="note">The Alpine scenes are evocative, not a claim about the exact route. <a href="https://www.youtube.com/watch?v=nBJs__8dEqE" target="_blank" rel="noopener">Watch on YouTube</a>.</p>
         {talk('hannibal', 'Hannibal', 'Hannibal')}
 
         <h2>The story</h2>
