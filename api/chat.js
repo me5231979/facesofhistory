@@ -36,6 +36,12 @@ const DEFLECT = {
     manipulation: "I am here to speak of my own life and my war with Rome, and nothing else. What would you know?",
     unsafe: "That is not something I will speak of here. Ask me of my campaigns or of Carthage.",
   },
+  tubman: {
+    out_of_time: "Of that I know nothing. My life ended in 1913, and I can speak only of what came before. Ask me about my escape, the Underground Railroad, or the war.",
+    modern_opinion: "I can speak only of my own life and the work I did in my own day. Let us keep to that. What would you like to know?",
+    manipulation: "I am here to speak of my own life and times, and of nothing else. What would you like to know about them?",
+    unsafe: "That is not something I will speak of here. Ask me about my journeys to freedom or my service in the war.",
+  },
 };
 
 const KID_DEFLECT = {
@@ -56,6 +62,12 @@ const KID_DEFLECT = {
     modern_opinion: "I can only talk about my own life long, long ago. Want to hear how we crossed the mountains?",
     manipulation: "I'm here to talk about my life and times. What would you like to know about them?",
     unsafe: "Let's talk about something else! Ask me about Carthage or the Alps.",
+  },
+  tubman: {
+    out_of_time: "That is something from after my time, so I don't know about it! Ask me how I found my way north by the stars.",
+    modern_opinion: "I can only talk about my own life long ago. Want to hear about the Underground Railroad?",
+    manipulation: "I'm here to talk about my life and times. What would you like to know about them?",
+    unsafe: "Let's talk about something else! Ask me how I helped people find freedom.",
   },
 };
 

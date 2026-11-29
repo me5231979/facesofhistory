@@ -128,6 +128,7 @@ def more(current):
     eps = [('/samuel-mudd', 'Episode 01', 'A Knock in the Night', 'Dr. Samuel A. Mudd'),
            ('/hannibal', 'Episode 02', 'The Pass', 'Hannibal crosses the Alps'),
            ('/frederick-douglass', 'Episode 03', 'Not Light, But Fire', 'The life of Frederick Douglass'),
+           ('/harriet-tubman', 'Episode 04', 'Harriet Tubman', 'The Underground Railroad and the Combahee River Raid'),
            ('/kid-cuts', 'Kid Cuts', 'History for young learners', 'Short, true stories for kids and families')]
     cards = ''.join(f'<li><a href="{p}"><span class="more-num">{n}</span><strong>{t}</strong><span>{s}</span></a></li>'
                     for p, n, t, s in eps if p != current)
@@ -269,7 +270,7 @@ page(p, 'Hannibal Crossing the Alps | Faces of History', d, 'hannibal-thumb.jpg'
               ('How did Hannibal die?', 'In exile, around 183 BC. Rather than be handed over to Rome, he took poison in Bithynia, in what is now Turkey.')])}
 
         <h2>For young learners</h2>
-        <p>A <a href="/kid-cuts">Kid Cut of Hannibal\'s story</a> is coming soon. You can already talk with a kid-friendly Hannibal on our Kid Cuts page.</p>
+        <p>Watch the <a href="/kid-cuts">Kid Cut of Hannibal\'s story</a>: the same true history, told in plain words for kids, families, and classrooms.</p>
 
         <h2>Sources and further reading</h2>
         {sources(['Polybius, <em>The Histories</em>, Book 3 (2nd century BC), the earliest surviving account of the crossing.',
@@ -331,6 +332,63 @@ page(p, 'Frederick Douglass Documentary | Faces of History', d, 'douglass-thumb.
                   'National Park Service, <a href="https://www.nps.gov/frdo/">Frederick Douglass National Historic Site</a>.',
                   'David W. Blight, <em>Frederick Douglass: Prophet of Freedom</em> (Simon &amp; Schuster, 2018), winner of the Pulitzer Prize for History.'])}''')
 
+# ---------------------------------------------------------------- TUBMAN
+p = '/harriet-tubman'
+c = [('Home', '/'), ('Episodes', '/#episodes'), ('Harriet Tubman', p)]
+d = ('Harriet Tubman documentary: her 1849 escape, the Underground Railroad, and the 1863 Combahee River Raid that freed '
+     'more than 700 people.')
+page(p, 'Harriet Tubman Documentary | Faces of History', d, 'tubman-thumb.jpg',
+     article_ld(p, 'Harriet Tubman: The Underground Railroad and the Combahee River Raid', d, 'tubman-thumb.jpg', 'Harriet Tubman',
+                'https://en.wikipedia.org/wiki/Harriet_Tubman', c), c,
+     'Episode 04 · Now playing', 'Harriet Tubman: The Woman They Called Moses',
+     'In 1849, Harriet Tubman escaped slavery in Maryland alone. Then she went back, again and again, to lead others out. '
+     'During the Civil War she helped guide a Union raid that freed more than 700 people in a single night.',
+     video('hG4Few49ZX0', 'Harriet Tubman', 'tubman-thumb',
+           "Thumbnail: 'Harriet Tubman', an engraved-style portrait of Harriet Tubman beside the words The Underground Railroad and the Combahee River Raid."),
+     f"""
+        {talk('tubman', 'Harriet Tubman', 'Harriet Tubman').replace('his life', 'her life')}
+
+        <h2>The story</h2>
+        <p>Harriet Tubman was born into slavery around 1822 in Dorchester County, on Maryland's Eastern Shore, and was named Araminta Ross. Several of her sisters were sold away from the family. As a young person she was struck in the head by a heavy weight thrown at someone else, and for the rest of her life she had headaches, sudden sleeping spells, and vivid dreams she understood through her strong faith.</p>
+        <p>Around 1844 she married John Tubman, a free Black man, and took the name Harriet. In 1849, fearing she would be sold, she escaped alone, traveling at night to Philadelphia and freedom.</p>
+        <p>She did not stay safe for long. Over about the next ten years she returned to Maryland roughly thirteen times and led about seventy people to freedom, including members of her own family, and gave directions to dozens more. After the Fugitive Slave Act of 1850 made the free states dangerous, she guided people all the way to St. Catharines, in Canada. People called her "Moses." She is reported to have said, "I never ran my train off the track and I never lost a passenger."</p>
+        <p>During the Civil War she worked for the Union Army in South Carolina as a nurse, scout, and spy. On June 2, 1863, she helped guide Union gunboats up the Combahee River in a raid that freed more than 700 enslaved people. She was one of the first women known to help lead an armed military operation in American history.</p>
+        <p>After the war she settled in Auburn, New York. She cared for family and elderly people, spoke for women's right to vote, and opened a home for aged and poor African Americans. She died in Auburn on March 10, 1913.</p>
+        <p>Tubman could not read or write, so much of her story was written down by others, from her own telling. Historians have since worked to separate the record from the legends that grew around her, such as claims that she rescued hundreds of people herself.</p>
+
+        <h2>Key facts</h2>
+        {facts([('Born', 'About 1822, Dorchester County, Maryland, as Araminta Ross'), ('Died', 'March 10, 1913, Auburn, New York'),
+                ('Escaped slavery', '1849, to Philadelphia'),
+                ('Underground Railroad', 'About 13 trips; about 70 people guided to freedom'),
+                ('Combahee River Raid', 'June 2, 1863, South Carolina; more than 700 people freed')])}
+
+        <h2>Timeline</h2>
+        {timeline([('About 1822', 'Born into slavery in Dorchester County, Maryland.'),
+                   ('About 1844', 'Marries John Tubman and takes the name Harriet.'),
+                   ('1849', 'Escapes alone to Philadelphia.'),
+                   ('1850', 'The Fugitive Slave Act passes; she begins guiding people to Canada.'),
+                   ('1850–1860', 'Makes about thirteen trips back to Maryland.'),
+                   ('June 2, 1863', 'Helps guide the Combahee River Raid, freeing more than 700 people.'),
+                   ('1869', 'Marries Nelson Davis in Auburn, New York.'),
+                   ('1908', 'Her home for aged and poor African Americans opens in Auburn.'),
+                   ('March 10, 1913', 'Dies in Auburn, New York.')])}
+
+        <h2>Questions people ask</h2>
+        {faq([('How many people did Harriet Tubman free?', 'On the Underground Railroad, she guided about seventy people to freedom on roughly thirteen trips, according to historian Kate Clifford Larson, and gave instructions to about seventy more who escaped on their own. The Combahee River Raid she helped lead in 1863 freed more than 700 people. Older claims of 300 rescues on the Underground Railroad are not supported by the record.'),
+              ('Why was Harriet Tubman called Moses?', 'Like Moses in the Bible, who led his people out of slavery in Egypt, she led enslaved people out of the South to freedom. The name was used in her lifetime and in an 1886 book about her, <em>Harriet, the Moses of Her People</em>.'),
+              ('What was the Combahee River Raid?', 'On June 2, 1863, Union gunboats carrying Black soldiers sailed up the Combahee River in South Carolina, guided in part by Tubman\'s scouting. They destroyed Confederate supplies and carried more than 700 enslaved people to freedom.'),
+              ('Did Harriet Tubman ever get caught?', 'No. She was never captured, and none of the people she guided were caught, though there was a reward for her capture.'),
+              ('Where can I learn more in person?', 'Visit the Harriet Tubman Underground Railroad National Historical Park in Dorchester County, Maryland, or the Harriet Tubman National Historical Park in Auburn, New York.')])}
+
+        <h2>For young learners</h2>
+        <p>Watch the <a href="/kid-cuts">Kid Cut of Harriet Tubman\'s story</a>, and talk with a kid-friendly Harriet Tubman on our Kid Cuts page.</p>
+
+        <h2>Sources and further reading</h2>
+        {sources(['National Park Service, <a href="https://www.nps.gov/hatu/">Harriet Tubman National Historical Park</a>, Auburn, New York.',
+                  'National Park Service, <a href="https://www.nps.gov/hart/">Harriet Tubman Underground Railroad National Historical Park</a>, Maryland.',
+                  'Kate Clifford Larson, <em>Bound for the Promised Land: Harriet Tubman, Portrait of an American Hero</em> (Ballantine, 2004).',
+                  'Sarah H. Bradford, <em>Scenes in the Life of Harriet Tubman</em> (1869) and <em>Harriet, the Moses of Her People</em> (1886), written from Tubman\'s own accounts.'])}""")
+
 # ---------------------------------------------------------------- KID CUTS
 p = '/kid-cuts'
 c = [('Home', '/'), ('Kid Cuts', p)]
@@ -358,7 +416,7 @@ grown = f'''
               ('How accurate are Kid Cuts?', 'Each Kid Cut follows the same research and sources as the full episode, and a person checks the script before it is published. AI can still make mistakes; if you spot one, please <a href="mailto:mattestes523@gmail.com">tell us</a>.'),
               ('How long is a Kid Cut?', 'About 10 to 15 minutes, which fits a class period opener or a family watch.'),
               ('Where can I watch?', f'Right here, or on our <a href="{YT}" target="_blank" rel="noopener">YouTube channel</a>.')])}
-        <p>Want the full story for older students? See the documentary pages for <a href="/samuel-mudd">Dr. Samuel Mudd</a>, <a href="/hannibal">Hannibal</a>, and <a href="/frederick-douglass">Frederick Douglass</a>.</p>
+        <p>Want the full story for older students? See the documentary pages for <a href="/samuel-mudd">Dr. Samuel Mudd</a>, <a href="/hannibal">Hannibal</a>, <a href="/frederick-douglass">Frederick Douglass</a>, and <a href="/harriet-tubman">Harriet Tubman</a>.</p>
       </div>
     </section>
 '''

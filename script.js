@@ -83,12 +83,14 @@
   var STARTERS = {
     douglass: ['How did you learn to read?', 'How did you escape in 1838?', 'What did you mean about the Fourth of July?'],
     mudd: ['What happened the night of the knock?', 'Did you know who your patient was?', 'What was life like at Fort Jefferson?'],
-    hannibal: ['Why did you cross the Alps?', 'What happened at Cannae?', 'Why did you hate Rome?']
+    hannibal: ['Why did you cross the Alps?', 'What happened at Cannae?', 'Why did you hate Rome?'],
+    tubman: ['How did you escape in 1849?', 'How did you guide people north?', 'What happened at the Combahee River?']
   };
   var GREETING = {
     douglass: 'Good day. I am Frederick Douglass, or rather, an interpretation of him, drawn from my own writings and the record of my life. What would you like to know?',
     mudd: 'Good evening. I am Dr. Samuel Mudd, or an interpretation drawn from the record of my life and trial. Ask what you wish, and I will tell you what is known.',
-    hannibal: 'I am Hannibal of Carthage, or an interpretation of him. Know that most of what is told of me comes from my enemies, the Romans. Ask, and I will answer.'
+    hannibal: 'I am Hannibal of Carthage, or an interpretation of him. Know that most of what is told of me comes from my enemies, the Romans. Ask, and I will answer.',
+    tubman: 'I am Harriet Tubman, or an interpretation of her, drawn from what was written down of my life. I could not write it myself, so I will tell you plainly what is known. What would you ask?'
   };
   var KID = {
     mudd: { name: 'Dr. Mudd', full: 'Dr. Samuel A. Mudd',
@@ -99,7 +101,10 @@
       starters: ['How did elephants climb the Alps?', 'Where is Carthage?', 'What was it like being a general?'] },
     douglass: { name: 'Frederick Douglass', full: 'Frederick Douglass',
       greeting: 'Hello, friend! I’m Frederick Douglass. Well, I’m really an AI version of him, made from my own books and history. I love reading. What would you like to know?',
-      starters: ['How did you learn to read?', 'How did you become free?', 'What was your newspaper about?'] }
+      starters: ['How did you learn to read?', 'How did you become free?', 'What was your newspaper about?'] },
+    tubman: { name: 'Harriet Tubman', full: 'Harriet Tubman',
+      greeting: 'Hello, child! I’m Harriet Tubman. Well, I’m really an AI version of her, made from history books. I helped many people find their way to freedom. What would you like to know?',
+      starters: ['How did you escape to freedom?', 'What was the Underground Railroad?', 'Why did people call you Moses?'] }
   };
 
   // Shared chat engine. opts: {character, name, audience, greeting, starters, notice, placeholder, idBase}
