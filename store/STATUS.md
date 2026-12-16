@@ -8,10 +8,10 @@ Last updated: December 16, 2026. Plan documents are in `store/docs/`. The launch
 | # | Task | Owner | Due | Status |
 |---|---|---|---|---|
 | 1 | Unpack all nine launch kit parts into one folder | GM | Dec 16 | Done: 98 files in `store/launch-kit/`, checked against the build plan |
-| 2 | Draft the Enamelore request: quote and proof all nine pins, order the three live ones (Mudd, Hannibal, Tubman) | GM | Dec 17 | Done: in Gmail Drafts, not sent (replaced the earlier two-pin draft) |
-| 3 | Draft the PinProsPlus coin request with both renders and the mark attached | GM | Dec 17 | Done: in Gmail Drafts, not sent |
-| 4 | Draft the CoinReplicas wholesale request | GM | Dec 17 | Done: in Gmail Drafts, not sent |
-| 5 | Send the three drafts | Matthew (or GM on your go-ahead) | Dec 17 | Enamelore draft ready. PinProsPlus draft should also ask where the coins are struck (duties). |
+| 2 | Enamelore: original two-pin request (Douglass, Tubman) | Matthew | Dec 16 | Sent Dec 16. A reply that replaces it (quote and proof all nine, order Mudd, Hannibal, Tubman) is in Gmail Drafts in the same thread, not sent |
+| 3 | PinProsPlus coin request | Matthew | Dec 16 | Sent Dec 16. A short follow-up asking where the coins are struck (duties) is in Gmail Drafts in the same thread, not sent |
+| 4 | CoinReplicas wholesale request | Matthew | Dec 16 | Sent Dec 16 |
+| 5 | Send the two follow-up replies (Enamelore nine-pin update, PinProsPlus origin question) | Matthew (or GM on your go-ahead) | Dec 17 | Ready in Drafts. Send the Enamelore reply before they proof the original two designs |
 | 6 | Create the Fourthwall account, upgrade to Pro ($19/mo or $180/yr) | Matthew (needs your sign-in and card) | Dec 17 | Not started |
 | 7 | Submit the Fourthwall contact sales form for Fulfilled by Fourthwall (text is in `docs/faces-of-history-partner-setup.md`, section 1) | Matthew | Dec 17 | Not started |
 | 8 | Approve Enamelore proofs the day they arrive (24-hour turnaround) | Matthew | Dec 18 | Waiting on Enamelore |
