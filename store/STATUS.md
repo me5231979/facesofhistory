@@ -11,7 +11,7 @@ Last updated: December 16, 2026. Plan documents are in `store/docs/`. The launch
 | 2 | Draft the Enamelore pin request with both renders and the mark attached | GM | Dec 17 | Done: in Gmail Drafts, not sent |
 | 3 | Draft the PinProsPlus coin request with both renders and the mark attached | GM | Dec 17 | Done: in Gmail Drafts, not sent |
 | 4 | Draft the CoinReplicas wholesale request | GM | Dec 17 | Done: in Gmail Drafts, not sent |
-| 5 | Send the three drafts | Matthew (or GM on your go-ahead) | Dec 17 | Waiting |
+| 5 | Send the three drafts | Matthew (or GM on your go-ahead) | Dec 17 | On hold: the Enamelore draft asks for Douglass and Tubman pins, but Douglass isn't released; decide the launch pins first. All three should also ask for duty-paid (DDP) pricing. See `docs/plan-audit.md`. |
 | 6 | Create the Fourthwall account, upgrade to Pro ($19/mo or $180/yr) | Matthew (needs your sign-in and card) | Dec 17 | Not started |
 | 7 | Submit the Fourthwall contact sales form for Fulfilled by Fourthwall (text is in `docs/faces-of-history-partner-setup.md`, section 1) | Matthew | Dec 17 | Not started |
 | 8 | Approve Enamelore proofs the day they arrive (24-hour turnaround) | Matthew | Dec 18 | Waiting on Enamelore |
