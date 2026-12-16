@@ -1,0 +1,47 @@
+# Faces of History Store: launch tracker
+
+Owner: Matthew (decisions, payments, account sign-ups). GM: Claude (prep, drafts, file checks, follow-ups).
+Last updated: December 16, 2026. Plan documents are in `store/docs/`. The launch kit is unpacked in `store/launch-kit/` (kept out of git and off the website).
+
+## Status today
+
+| # | Task | Owner | Due | Status |
+|---|---|---|---|---|
+| 1 | Unpack all nine launch kit parts into one folder | GM | Dec 16 | Done: 98 files in `store/launch-kit/`, checked against the build plan |
+| 2 | Draft the Enamelore pin request with both renders and the mark attached | GM | Dec 17 | Done: in Gmail Drafts, not sent |
+| 3 | Draft the PinProsPlus coin request with both renders and the mark attached | GM | Dec 17 | Done: in Gmail Drafts, not sent |
+| 4 | Draft the CoinReplicas wholesale request | GM | Dec 17 | Done: in Gmail Drafts, not sent |
+| 5 | Send the three drafts | Matthew (or GM on your go-ahead) | Dec 17 | Waiting |
+| 6 | Create the Fourthwall account, upgrade to Pro ($19/mo or $180/yr) | Matthew (needs your sign-in and card) | Dec 17 | Not started |
+| 7 | Submit the Fourthwall contact sales form for Fulfilled by Fourthwall (text is in `docs/faces-of-history-partner-setup.md`, section 1) | Matthew | Dec 17 | Not started |
+| 8 | Approve Enamelore proofs the day they arrive (24-hour turnaround) | Matthew | Dec 18 | Waiting on Enamelore |
+| 9 | Approve PinProsPlus proof; review the 3D and numbering quote | Matthew | Dec 21 | Waiting on PinProsPlus |
+| 10 | Get CoinReplicas' written confirmation of COPY marking and a Cleopatra run | Matthew | Dec 21 | Waiting |
+| 11 | Pay all three inventory orders (about $3,230) | Matthew | Dec 22 | Not started |
+| 12 | Create the five warehouse SKUs in Fourthwall and file the inbound form | Matthew, with GM prep | Dec 22 to 23 | Not started |
+| 13 | Make Code 128 barcodes for the five SKUs and send them to each maker | GM can generate | Dec 23 | Ready to do once SKUs exist |
+| 14 | Build print-on-demand listings and order samples (about $200) | Matthew | Dec 23 to 29 | Not started |
+| 15 | Publish print-on-demand items (soft launch) | Matthew | Jan 12 | Not started |
+| 16 | Launch pins, coins, and the Hannibal replica | Matthew | Jan 25 | Not started |
+| 17 | Apply to the YouTube Partner Program (1,000 subs, 4,000 watch hours) | Matthew | Before Feb 1 | In progress |
+
+## Launch kit check (December 16)
+
+Everything the build plan lists is present, and every wall-art master matches its listed pixel size. Things to know:
+
+1. **No TIFF originals.** The build plan says folder 05 has "TIFF originals plus upload JPGs"; the kit has the seven upload JPGs only. The JPGs are what Fourthwall needs, so this does not block launch.
+2. **Embroidery file name.** `mark_embroidery_1072px.png` is actually 1254 x 1254 px. The file is fine; only the name is off.
+3. **Catalog status fixes needed in `FOH_products.csv` before listing:**
+   - FOH-ART-CLEO-TETRA shows "Live" but should be on hold until CoinReplicas confirms a 25 to 50 unit run.
+   - FOH-PRT-E01-MUDD shows "Live (verify image)" but there is no print master yet. Keep it on hold.
+   - Both challenge coins are named "numbered," but numbering is an upgrade that has not been quoted. Drop "numbered" from the names unless you accept the quote.
+4. **"Death or Liberty" pin title.** It paraphrases Tubman's words as recorded by Sarah Bradford (1869), not her own writing. Say "as told to Sarah Bradford" on the story card, given the report's warning about misattributed Tubman quotes.
+5. **St. Nicholas print** is 1784 px wide; fitted to the 20 in height it prints at about 194 dpi with wide side margins, as the plan says.
+
+## Money
+
+| Item | Amount |
+|---|---|
+| Required before launch | about $3,450 |
+| Optional trademark (two classes) | $700 |
+| Coin upgrades, if accepted | up to about $300 |

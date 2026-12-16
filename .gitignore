@@ -1,2 +1,5 @@
 node_modules/
 .vercel/
+
+# Store launch kit (large binary print files; originals live in the partner emails)
+store/launch-kit/
