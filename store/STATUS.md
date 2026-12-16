@@ -8,22 +8,28 @@ Last updated: December 16, 2026. Plan documents are in `store/docs/`. The launch
 | # | Task | Owner | Due | Status |
 |---|---|---|---|---|
 | 1 | Unpack all nine launch kit parts into one folder | GM | Dec 16 | Done: 98 files in `store/launch-kit/`, checked against the build plan |
-| 2 | Draft the Enamelore pin request with both renders and the mark attached | GM | Dec 17 | Done: in Gmail Drafts, not sent |
+| 2 | Draft the Enamelore request: quote and proof all nine pins, order the three live ones (Mudd, Hannibal, Tubman) | GM | Dec 17 | Done: in Gmail Drafts, not sent (replaced the earlier two-pin draft) |
 | 3 | Draft the PinProsPlus coin request with both renders and the mark attached | GM | Dec 17 | Done: in Gmail Drafts, not sent |
 | 4 | Draft the CoinReplicas wholesale request | GM | Dec 17 | Done: in Gmail Drafts, not sent |
-| 5 | Send the three drafts | Matthew (or GM on your go-ahead) | Dec 17 | On hold: the Enamelore draft asks for Douglass and Tubman pins, but Douglass isn't released; decide the launch pins first. All three should also ask for duty-paid (DDP) pricing. See `docs/plan-audit.md`. |
+| 5 | Send the three drafts | Matthew (or GM on your go-ahead) | Dec 17 | Enamelore draft ready. PinProsPlus draft should also ask where the coins are struck (duties). |
 | 6 | Create the Fourthwall account, upgrade to Pro ($19/mo or $180/yr) | Matthew (needs your sign-in and card) | Dec 17 | Not started |
 | 7 | Submit the Fourthwall contact sales form for Fulfilled by Fourthwall (text is in `docs/faces-of-history-partner-setup.md`, section 1) | Matthew | Dec 17 | Not started |
 | 8 | Approve Enamelore proofs the day they arrive (24-hour turnaround) | Matthew | Dec 18 | Waiting on Enamelore |
 | 9 | Approve PinProsPlus proof; review the 3D and numbering quote | Matthew | Dec 21 | Waiting on PinProsPlus |
 | 10 | Get CoinReplicas' written confirmation of COPY marking and a Cleopatra run | Matthew | Dec 21 | Waiting |
-| 11 | Pay all three inventory orders (about $3,230) | Matthew | Dec 22 | Not started |
-| 12 | Create the five warehouse SKUs in Fourthwall and file the inbound form | Matthew, with GM prep | Dec 22 to 23 | Not started |
-| 13 | Make Code 128 barcodes for the five SKUs and send them to each maker | GM can generate | Dec 23 | Ready to do once SKUs exist |
+| 11 | Pay the inventory orders: 150 pins (about $1,600 before duties), 150 coins ($1,515), 50 replicas ($650) | Matthew | Dec 22 | Not started |
+| 12 | Create the six warehouse SKUs in Fourthwall (FOH-PIN-E01-MUDD, FOH-PIN-E02-HANN, FOH-PIN-E04-TUBM, FOH-COIN-S1, FOH-COIN-E02-HANN, FOH-ART-HANN-SHEKEL) and file the inbound form | Matthew, with GM prep | Dec 22 to 23 | Not started |
+| 13 | Make Code 128 barcodes for the six SKUs and send them to each maker | GM can generate | Dec 23 | Ready to do once SKUs exist |
 | 14 | Build print-on-demand listings and order samples (about $200) | Matthew | Dec 23 to 29 | Not started |
 | 15 | Publish print-on-demand items (soft launch) | Matthew | Jan 12 | Not started |
 | 16 | Launch pins, coins, and the Hannibal replica | Matthew | Jan 25 | Not started |
 | 17 | Apply to the YouTube Partner Program (1,000 subs, 4,000 watch hours) | Matthew | Before Feb 1 | In progress |
+
+## Decisions (December 16)
+
+- **Pins:** quote and proof all nine now; order only the three live episodes (Mudd, Hannibal, Tubman), 50 each. Order the other six about four weeks before each episode releases.
+- **Fourthwall contact sales form:** change the plan's wording to "150 hard enamel pins (three SKUs of 50)" and a 350-unit total. The units arrive from three makers, so ask whether that counts toward the 250-unit first-shipment rule.
+- **Cash before launch:** about $3,980 plus duties on the pins (about $3,780 for inventory and $200 for samples), up from $3,450 because the launch now has three pins instead of two.
 
 ## Launch kit check (December 16)
 
