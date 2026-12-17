@@ -9,7 +9,7 @@ Last updated: December 16, 2026. Plan documents are in `store/docs/`. The launch
 |---|---|---|---|---|
 | 1 | Unpack all nine launch kit parts into one folder | GM | Dec 16 | Done: 98 files in `store/launch-kit/`, checked against the build plan |
 | 2 | Enamelore: original two-pin request (Douglass, Tubman) | Matthew | Dec 16 | Sent Dec 16. A reply that replaces it (quote and proof all nine, order Mudd, Hannibal, Tubman) is in Gmail Drafts in the same thread, not sent |
-| 3 | PinProsPlus coin request | Matthew | Dec 16 | Sent Dec 16. A short follow-up asking where the coins are struck (duties) is in Gmail Drafts in the same thread, not sent |
+| 3 | PinProsPlus coin request | Matthew | Dec 16 | Sent Dec 16. Quote received (see Coin quote below). Reply with design, finish and logistics questions is in Gmail Drafts, not sent |
 | 4 | CoinReplicas wholesale request | Matthew | Dec 16 | Sent Dec 16 |
 | 5 | Send the two follow-up replies (Enamelore nine-pin update, PinProsPlus origin question) | Matthew (or GM on your go-ahead) | Dec 17 | Ready in Drafts. Send the Enamelore reply before they proof the original two designs |
 | 6 | Create the Fourthwall account, upgrade to Pro ($19/mo or $180/yr) | Matthew (needs your sign-in and card) | Dec 17 | Not started |
@@ -30,6 +30,20 @@ Last updated: December 16, 2026. Plan documents are in `store/docs/`. The launch
 - **Pins:** quote and proof all nine now; order only the three live episodes (Mudd, Hannibal, Tubman), 50 each. Order the other six about four weeks before each episode releases.
 - **Fourthwall contact sales form:** change the plan's wording to "150 hard enamel pins (three SKUs of 50)" and a 350-unit total. The units arrive from three makers, so ask whether that counts toward the 250-unit first-shipment rule.
 - **Cash before launch:** about $3,980 plus duties on the pins (about $3,780 for inventory and $200 for samples), up from $3,450 because the launch now has three pins instead of two.
+
+## Coin quote (PinProsPlus, December 16)
+
+Prices are all-inclusive (shipping included); only sales tax may be added. Production starts at payment; 2 to 3 weeks. Made at an overseas factory; price confirmed after the proof.
+
+| Option | 50 coins | 100 coins |
+|---|---|---|
+| Soft enamel, flat | $9.72 | $6.31 |
+| Soft enamel, 3D on one side | $12.22 | $7.56 |
+| Sequential numbering | +$0.35 | +$0.35 |
+
+Plan as drafted (3D and numbering on both): Hannibal 50 x $12.57 = $628.50; Season One 100 x $7.91 = $791. Total $1,419.50, plus $150 if the warehouse applies barcodes. The plan budgeted $1,514.50 including barcodes, so this is about $55 over, or $195 under without 3D.
+
+Design: Matthew wants the Faces of History logo on one side and the episode figure on the other, as a series. Open questions in the draft: antique bronze finish instead of soft enamel, whether the shared side lowers later costs, barcode inserts, factory location and Chinese New Year timing, and sales tax on resale.
 
 ## Launch kit check (December 16)
 
