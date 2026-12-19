@@ -6,13 +6,25 @@
 //      deflection and never reach the character model.
 //   2. The character's system prompt (lib/characters.js) enforces the same rules again.
 import Anthropic from "@anthropic-ai/sdk";
+import { getCache } from "@vercel/functions";
 import { CHARACTERS, KID_QUESTIONS, systemPromptFor } from "./_characters.js";
 
 const MODEL = "claude-opus-5-5";
 const MAX_TURNS = 16;          // total messages kept from the conversation
 const MAX_CHARS = 500;         // per visitor message
-const RATE_LIMIT = 20;         // requests per IP per window (best effort, per instance)
-const RATE_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT = 20;         // requests per visitor per window
+const RATE_WINDOW_SEC = 10 * 60;
+const SITE_LIMIT = 400;        // requests site-wide per hour (each one is two Opus calls)
+const SITE_WINDOW_SEC = 60 * 60;
+
+// Only pages on the site itself may call the chat. Browsers always send Origin on POST.
+const ALLOWED_ORIGINS = [
+  /^https:\/\/(www\.)?facesofhistory\.ai$/,
+  /^https:\/\/facesofhistory\.vercel\.app$/,
+  /^https:\/\/facesofhistory-[a-z0-9-]+-mattestes523-7765s-projects\.vercel\.app$/,
+  /^https:\/\/facesofhistory-mattestes523-7765s-projects\.vercel\.app$/,
+  /^http:\/\/localhost:\d+$/,
+];
 
 const client = new Anthropic(); // reads ANTHROPIC_API_KEY from the Vercel environment
 const hits = new Map();
@@ -97,12 +109,33 @@ function gatePrompt(c, audience) {
 Note: "[email removed]" and "[phone removed]" mean personal details were already stripped out; ignore them and classify the rest of the message.${kids}`;
 }
 
-function rateLimited(ip) {
-  const now = Date.now();
-  const list = (hits.get(ip) || []).filter((t) => now - t < RATE_WINDOW_MS);
-  list.push(now);
-  hits.set(ip, list);
-  return list.length > RATE_LIMIT;
+// Counts live in Vercel's Runtime Cache, shared by every function instance.
+// If the cache can't be reached, this instance's memory is used instead.
+async function hit(key, windowSec) {
+  const fullKey = `${key}:${Math.floor(Date.now() / 1000 / windowSec)}`;
+  try {
+    const cache = getCache({ namespace: "ratelimit" });
+    const next = (Number(await cache.get(fullKey)) || 0) + 1;
+    await cache.set(fullKey, next, { ttl: windowSec, name: "" });
+    return next;
+  } catch (e) {
+    console.warn("rate limit cache unavailable, using memory", e);
+    const now = Date.now();
+    const entry = hits.get(fullKey);
+    if (!entry || entry.resetAt < now) {
+      hits.set(fullKey, { count: 1, resetAt: now + windowSec * 1000 });
+      return 1;
+    }
+    entry.count += 1;
+    return entry.count;
+  }
+}
+
+// Returns "visitor" or "site" when a limit is hit, or null when the request may go ahead.
+async function rateLimited(ip) {
+  if ((await hit(`chat:ip:${ip}`, RATE_WINDOW_SEC)) > RATE_LIMIT) return "visitor";
+  if ((await hit("chat:all", SITE_WINDOW_SEC)) > SITE_LIMIT) return "site";
+  return null;
 }
 
 // Remove email addresses and phone numbers before anything is sent to the AI provider.
@@ -148,9 +181,16 @@ export default async function handler(req, res) {
   }
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
-  const ip = (req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
-  if (rateLimited(ip)) {
+  const origin = req.headers.origin || "";
+  if (!ALLOWED_ORIGINS.some((re) => re.test(origin))) return res.status(403).json({ error: "Forbidden." });
+
+  const ip = req.headers["x-real-ip"] || (req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
+  const limited = await rateLimited(ip);
+  if (limited === "visitor") {
     return res.status(429).json({ error: "You're asking quickly! Please wait a few minutes and try again." });
+  }
+  if (limited === "site") {
+    return res.status(429).json({ error: "Many visitors are talking with history right now. Please try again in a little while." });
   }
 
   const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
