@@ -238,6 +238,7 @@ export default async function handler(req, res) {
     return res.end();
   } catch (error) {
     if (res.headersSent) { try { res.end(); } catch {} return; }
+    res.setHeader("Content-Type", "application/json; charset=utf-8"); // may already say text/plain
     if (error instanceof Anthropic.RateLimitError) {
       return res.status(429).json({ error: "Lots of people are talking right now. Please try again in a minute." });
     } else if (error instanceof Anthropic.APIError) {

@@ -196,6 +196,10 @@
               else { history.pop(); starters.hidden = false; add('assistant', d.error || 'Something went wrong. Please try again.', 'thinking'); }
             });
           }
+          // Anything else that isn't a good plain-text answer is an error page, never speech.
+          if (!r.ok || type.indexOf('text/plain') !== 0) {
+            wait.remove(); history.pop(); starters.hidden = false; add('assistant', 'Something went wrong. Please try again.', 'thinking'); return;
+          }
           var reader = r.body.getReader(), dec = new TextDecoder(), text = '', bubble = null, node = null;
           function pump() {
             return reader.read().then(function (chunk) {
