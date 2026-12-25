@@ -163,7 +163,7 @@
       log.appendChild(el); log.scrollTo({ top: log.scrollHeight, behavior: 'smooth' }); return el;
     }
     add('assistant', opts.greeting);
-    var asked = {};
+    var asked = {}; // Kid Cuts questions that got an answer
     function renderStarters() {
       starters.innerHTML = '';
       var list = opts.bank ? opts.bank.filter(function (q) { return !asked[q.id]; }).slice(0, 3) : (opts.starters || []).map(function (t) { return { text: t }; });
@@ -177,7 +177,7 @@
     renderStarters();
     function ask(q, qid) {
       q = (q || '').trim(); if (!q || send.disabled || expired || busy) return;
-      if (opts.bank) { if (qid === undefined) return; asked[qid] = true; }
+      if (opts.bank && qid === undefined) return;
       startTimer(); busy = true;
       starters.hidden = true;
       add('user', q); history.push({ role: 'user', content: q });
@@ -192,7 +192,7 @@
           if (type.indexOf('application/json') !== -1) {
             return r.json().then(function (d) {
               wait.remove();
-              if (r.ok && d.reply) { add('assistant', d.reply); history.push({ role: 'assistant', content: d.reply }); }
+              if (r.ok && d.reply) { add('assistant', d.reply); history.push({ role: 'assistant', content: d.reply }); asked[qid] = true; }
               else { history.pop(); starters.hidden = false; add('assistant', d.error || 'Something went wrong. Please try again.', 'thinking'); }
             });
           }
@@ -205,7 +205,7 @@
             return reader.read().then(function (chunk) {
               if (chunk.done) {
                 if (!bubble) { wait.remove(); history.pop(); add('assistant', 'Something went wrong. Please try again.', 'thinking'); }
-                else history.push({ role: 'assistant', content: text });
+                else { history.push({ role: 'assistant', content: text }); asked[qid] = true; }
                 return;
               }
               text += dec.decode(chunk.value, { stream: true });
@@ -289,7 +289,7 @@
       picks.forEach(function (p) { p.setAttribute('aria-pressed', String(p.dataset.character === key)); });
       area.hidden = false;
       area.innerHTML = '<p class="talk-notice">Loading questions…</p>';
-      fetch('/api/chat?kids=' + key).then(function (r) { return r.json(); }).then(function (d) {
+      fetch('/api/chat?kids=' + key).then(function (r) { if (!r.ok) throw new Error('questions'); return r.json(); }).then(function (d) {
       buildChat(area, { bank: d.questions || [], character: key, name: k.name, audience: 'kids', idBase: 'kidtalk-' + key, avatar: 'assets/img/kid-avatar-' + key + '.jpg',
         greeting: k.greeting, starters: k.starters, placeholder: 'Ask ' + k.name + ' something…',
         endText: 'That\u2019s all the time we have today! Thanks for your great questions. You can watch my Kid Cut to learn even more.',
