@@ -720,6 +720,17 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 @media (max-width: 380px) { .kidtalk-picks { grid-template-columns: 1fr; } .kidtalk-pick { display: flex; align-items: center; gap: 12px; text-align: left; } .kidtalk-pick img { margin: 0; width: 56px; height: 56px; } }
 .stat-num { white-space: normal; }
 .talk-done { margin: 0; font-weight: 600; color: var(--kc-ink); }
+
+/* Kid Cuts: focus and contrast on the light paper (WCAG 2.2) */
+.kidcuts :focus-visible, .kidtalk .kidtalk-pick:focus-visible { outline: 3px solid var(--kc-ink); outline-offset: 3px; }
+.kidcuts .video-facade:focus-visible { outline: 0; }
+.kidcuts .video-facade:focus-visible::after { content: ""; position: absolute; inset: 0; border: 4px solid var(--kc-ink); box-shadow: inset 0 0 0 3px #fff; border-radius: 12px; }
+.kidcuts a.noscript-link { color: var(--bone); outline-color: var(--bone); }
+.kidtalk .kidtalk-pick[aria-pressed="true"] { border-color: var(--copper); }
+.kidtalk-chat .talk-timer.low, .kidtalk-chat .talk-msg.typing::after { color: var(--copper); }
+.kidtalk-chat .talk-extend, .kidtalk-chat .talk-extend:hover { color: var(--kc-ink); border-color: var(--kc-ink); }
+.kidtalk-chat .talk-extend:hover { background: var(--kc-mustard); }
+
 .talk-form[hidden] { display: none; }
 
 /* Age question before grown-up chats */
