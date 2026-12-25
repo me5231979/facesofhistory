@@ -281,9 +281,9 @@ page(p, 'Hannibal Crossing the Alps | Faces of History', d, 'hannibal-thumb.jpg'
 # ---------------------------------------------------------------- DOUGLASS
 p = '/frederick-douglass'
 c = [('Home', '/'), ('Episodes', '/#episodes'), ('Frederick Douglass', p)]
-d = ('Frederick Douglass documentary: his 1838 escape from slavery, his books and speeches, and "What to the Slave '
+d = ('The life of Frederick Douglass: his 1838 escape from slavery, his books and speeches, and "What to the Slave '
      'Is the Fourth of July?"')
-page(p, 'Frederick Douglass Documentary | Faces of History', d, 'douglass-thumb.jpg',
+page(p, 'Frederick Douglass: His Life and Story | Faces of History', d, 'douglass-thumb.jpg',
      article_ld(p, 'Not Light, But Fire: The Life of Frederick Douglass', d, 'douglass-thumb.jpg', 'Frederick Douglass',
                 'https://en.wikipedia.org/wiki/Frederick_Douglass', c), c,
      'Episode 03 · In production', 'Frederick Douglass: Not Light, But Fire',
