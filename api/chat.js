@@ -7,6 +7,7 @@
 //   2. The character's system prompt (lib/characters.js) enforces the same rules again.
 import Anthropic from "@anthropic-ai/sdk";
 import { CHARACTERS, KID_QUESTIONS, systemPromptFor } from "./_characters.js";
+import { redact } from "./_redact.js";
 
 const MODEL = "claude-opus-5-5";
 const MAX_TURNS = 16;          // total messages kept from the conversation
@@ -103,13 +104,6 @@ function rateLimited(ip) {
   list.push(now);
   hits.set(ip, list);
   return list.length > RATE_LIMIT;
-}
-
-// Remove email addresses and phone numbers before anything is sent to the AI provider.
-function redact(text) {
-  return text
-    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[email removed]")
-    .replace(/(?:\+?\d{1,2}[\s.-]?)?(?:\(\d{3}\)|\d{3})[\s.-]?\d{3}[\s.-]?\d{4}\b/g, "[phone removed]");
 }
 
 function cleanMessages(raw) {
