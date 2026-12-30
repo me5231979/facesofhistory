@@ -7,12 +7,10 @@
 //   2. The character's system prompt (lib/characters.js) enforces the same rules again.
 import Anthropic from "@anthropic-ai/sdk";
 import { CHARACTERS, KID_QUESTIONS, systemPromptFor } from "./_characters.js";
-import { redact } from "./_redact.js";
+import { cleanMessages, MAX_CHARS } from "./_messages.js";
 import { fromOurPages, overLimit, visitorOf } from "./_guard.js";
 
 const MODEL = "claude-opus-5-5";
-const MAX_TURNS = 16;          // total messages kept from the conversation
-const MAX_CHARS = 500;         // per visitor message
 
 const client = new Anthropic(); // reads ANTHROPIC_API_KEY from the Vercel environment
 
@@ -108,22 +106,6 @@ function dropTurnedAway(msgs, key, deflect) {
   return kept;
 }
 
-function cleanMessages(raw) {
-  if (!Array.isArray(raw) || raw.length === 0) return null;
-  const msgs = raw.slice(-MAX_TURNS).map((m) => ({
-    role: m && m.role === "assistant" ? "assistant" : "user",
-    content: typeof m?.content === "string" ? redact(m.content.trim().slice(0, MAX_CHARS * 2)) : "",
-  }));
-  while (msgs.length && msgs[0].role !== "user") msgs.shift();
-  if (!msgs.length || msgs[msgs.length - 1].role !== "user") return null;
-  for (let i = 0; i < msgs.length; i++) {
-    if (!msgs[i].content) return null;
-    if (i > 0 && msgs[i].role === msgs[i - 1].role) return null;
-  }
-  if (msgs[msgs.length - 1].content.length > MAX_CHARS) return null;
-  return msgs;
-}
-
 function textOf(response) {
   return response.content
     .filter((b) => b.type === "text")
@@ -145,6 +127,11 @@ export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
   if (!fromOurPages(req)) return res.status(403).json({ error: "Please ask from facesofhistory.ai." });
+
+  const contentType = String(req.headers["content-type"] || req.headers["Content-Type"] || "");
+  if (!contentType.toLowerCase().includes("application/json")) {
+    return res.status(415).json({ error: "Please send JSON." });
+  }
 
   let body;
   try { body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {}; } catch { body = null; }

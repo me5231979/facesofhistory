@@ -1,5 +1,7 @@
 node_modules/
 .vercel/
 
-# Store launch kit (large binary print files; originals live in the partner emails)
-store/launch-kit/
+# Confidential store launch plans, vendor quotes, unit costs, and margins.
+# Keep a private copy outside this public repo. These paths stay ignored
+# even if the files are restored locally.
+store/

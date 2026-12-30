@@ -83,7 +83,7 @@ def video(vid, title, thumb, alt):
     return f'''<div class="video" data-video-id="{vid}" data-video-title="{html.escape(title)}">
             <button class="video-facade" type="button" aria-label="Play: {html.escape(title)}">
               <picture>
-                <source srcset="assets/img/{thumb}.webp" type="image/webp">
+                <source srcset="assets/img/{thumb}-640.webp 640w, assets/img/{thumb}.webp 1280w" sizes="(max-width: 820px) 100vw, 560px" type="image/webp">
                 <img src="assets/img/{thumb}.jpg" width="1280" height="720" fetchpriority="high" alt="{html.escape(alt)}">
               </picture>
               <span class="play" aria-hidden="true"></span>
@@ -94,7 +94,7 @@ def video(vid, title, thumb, alt):
 
 def still(thumb, alt):
     return f'''<picture>
-            <source srcset="assets/img/{thumb}.webp" type="image/webp">
+            <source srcset="assets/img/{thumb}-640.webp 640w, assets/img/{thumb}.webp 1280w" sizes="(max-width: 820px) 100vw, 720px" type="image/webp">
             <img class="story-still" src="assets/img/{thumb}.jpg" width="1280" height="720" fetchpriority="high" alt="{html.escape(alt)}">
           </picture>'''
 

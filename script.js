@@ -185,7 +185,7 @@
       var wait = add('assistant', '', 'thinking typing');
       wait.setAttribute('aria-label', opts.name + ' is typing');
       log.setAttribute('aria-busy', 'true');
-      fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-FOH-Chat': '1' },
         body: JSON.stringify(opts.bank ? { character: opts.character, audience: 'kids', question: qid } : { character: opts.character, audience: opts.audience, messages: history.slice(-16) }) })
         .then(function (r) {
           var type = r.headers.get('Content-Type') || '';
