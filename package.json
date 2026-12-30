@@ -2,6 +2,10 @@
   "name": "facesofhistory",
   "private": true,
   "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check api/chat.js && node --check api/_guard.js && node --check api/_redact.js && node --check api/_characters.js && node --check api/_messages.js && node --check script.js"
+  },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
     "@vercel/functions": "^4.0.5"
