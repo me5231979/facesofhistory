@@ -28,23 +28,24 @@
     <div class="container legal-inner">
       <p class="eyebrow">Accessibility</p>
       <h1>Accessibility Statement</h1>
-      <p><strong>Last updated:</strong> December 25, 2026</p>
+      <p><strong>Last updated:</strong> January 1, 2027</p>
 <p>We want everyone to be able to use this site. We use the Web Content Accessibility Guidelines (WCAG) 2.2, level AA, as our guide. Parts of the site may still fall short of them.</p>
 <h2>What the site does today</h2>
 <ul>
 <li><strong>Keyboard.</strong> Menus, film players, and chats are built from standard links, buttons, and form fields, so a keyboard can reach them. Every page starts with a link that skips to the main content.</li>
 <li><strong>Pictures.</strong> Pictures that carry meaning have a text description.</li>
-<li><strong>Movement.</strong> The moving pictures at the top of the home page have a pause button. They stay still if your device asks for less motion.</li>
-<li><strong>Time limits.</strong> Each chat has a timer. About 20 seconds before the end, a button lets you add a minute. You can do that up to 10 times.</li>
-<li><strong>Chat messages.</strong> New messages are marked up so a screen reader can announce them.</li>
+<li><strong>Movement.</strong> The moving pictures at the top of the home page have a pause button. It stops all movement there. They stay still if your device asks for less motion.</li>
+<li><strong>Time limits.</strong> Each chat has a timer. About 30 seconds before the end, a button lets you add a minute. You can do that up to 10 times.</li>
+<li><strong>Chat messages.</strong> Each answer is sent to screen readers once, as a whole, after it has finished.</li>
 </ul>
 <h2>What we checked</h2>
 <p>In December 2026 we read the code of the site and measured the color contrast of the text and the keyboard focus outlines on Kid Cuts. We fixed what we found too faint there.</p>
+<p>On January 1, 2027, we ran an automated check (axe) on every page at computer and phone widths, and with the menu, the age question, and the chats open. We also went through the pages and chats with a keyboard, tried larger text and wider text spacing, and measured the words that sit on pictures at the top of the home page. We fixed what failed.</p>
 <h2>What we have not checked</h2>
 <ul>
-<li>That review did not include a test with a screen reader or a test by people with disabilities.</li>
-<li>It did not cover the captions on our films or the YouTube player they run in.</li>
-<li>Answers in the chats can appear a piece at a time. We have not tested how each screen reader reads them.</li>
+<li>Neither review included a test with a screen reader or a test by people with disabilities.</li>
+<li>Neither covered the captions on our films or the YouTube player they run in.</li>
+<li>We have not tested how each screen reader reads the answers in the chats.</li>
 </ul>
 <h2>Tell us about a problem</h2>
 <p>If something on the site is hard to use, email <a href="mailto:mattestes523@gmail.com">mattestes523@gmail.com</a>. Tell us the page and what went wrong.</p>
@@ -53,8 +54,9 @@
   </main>
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="footer-fine">© 2026 Faces of History. <a href="/terms">Terms of Use</a> · <a href="/privacy">Privacy</a> · <a href="/accessibility">Accessibility</a></p>
+      <p class="footer-fine">© <span id="year">2026</span> Faces of History. <a href="/terms">Terms of Use</a> · <a href="/privacy">Privacy</a> · <a href="/accessibility">Accessibility</a></p>
     </div>
   </footer>
+  <script src="script.js" defer></script>
 </body>
 </html>

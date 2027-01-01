@@ -1,5 +1,7 @@
 // Faces of History: small progressive enhancements
 (function () {
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   // Mobile navigation
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('site-nav');
@@ -9,11 +11,18 @@
       toggle.setAttribute('aria-expanded', String(!open));
       nav.classList.toggle('open', !open);
     });
-    nav.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') {
-        toggle.setAttribute('aria-expanded', 'false');
-        nav.classList.remove('open');
-      }
+    var closeNav = function () {
+      toggle.setAttribute('aria-expanded', 'false');
+      nav.classList.remove('open');
+    };
+    nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') closeNav(); });
+    // Escape closes the menu and goes back to its button; tabbing out of it closes it too
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || toggle.getAttribute('aria-expanded') !== 'true') return;
+      closeNav(); toggle.focus();
+    });
+    nav.addEventListener('focusout', function (e) {
+      if (e.relatedTarget && e.relatedTarget !== toggle && !nav.contains(e.relatedTarget)) closeNav();
     });
   }
 
@@ -39,7 +48,6 @@
     var sets = hero.querySelectorAll('.hero-set');
     var panels = hero.querySelectorAll('.hero-panel');
     var pauseBtn = hero.querySelector('.hero-pause');
-    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var narrow = window.matchMedia('(max-width: 760px)');
     var setIdx = 0, panelIdx = 0, timer = null;
     if (panels[0]) panels[0].classList.add('is-active');
@@ -58,7 +66,7 @@
       }
     }
     function start() {
-      if (timer || reduced) return;
+      if (timer || calm) return;
       timer = setInterval(next, narrow.matches ? 6000 : 9000);
     }
     function stop() { clearInterval(timer); timer = null; }
@@ -74,7 +82,6 @@
     if (pauseBtn) pauseBtn.addEventListener('click', function () {
       var paused = hero.classList.toggle('paused');
       pauseBtn.setAttribute('aria-pressed', String(paused));
-      pauseBtn.querySelector('.sr-only').textContent = paused ? 'Play background animation' : 'Pause background animation';
       if (paused) stop(); else start();
     });
   }
@@ -112,7 +119,8 @@
     var pid = opts.idBase;
     container.innerHTML =
       '<p class="talk-notice">' + opts.notice + '</p>' +
-      '<div class="talk-log" role="log" aria-live="polite"></div>' +
+      '<div class="talk-log" role="log" aria-live="off" tabindex="0" aria-label="Your chat with ' + opts.name + '"></div>' +
+      '<p class="sr-only talk-say" role="status" aria-live="polite"></p>' +
       '<div class="talk-starters"></div>' +
       '<p class="talk-timer" hidden></p>' +
       '<button class="btn btn-small btn-ghost talk-extend" type="button" hidden>Add 1 more minute</button>' +
@@ -126,30 +134,38 @@
     var LIMIT = 150, started = 0, timerId = null, busy = false, expired = false, extensions = 0, warned = false;
     var timerEl = container.querySelector('.talk-timer');
     var extendBtn = container.querySelector('.talk-extend'), alertEl = container.querySelector('.talk-alert');
+    // Answers arrive a piece at a time. Screen readers get each one once, whole, from here.
+    var sayEl = container.querySelector('.talk-say');
+    function say(text) { sayEl.textContent = opts.name + ': ' + text; }
+    function inside() { var a = document.activeElement; return !a || a === document.body || container.contains(a); }
+    function refocus() { var t = opts.bank ? starters.querySelector('button') : input; if (starters.hidden && opts.bank) t = log; if (t) t.focus(); }
     // WCAG 2.2.1: warn before the limit and let people extend it (up to 10 times).
     extendBtn.addEventListener('click', function () {
       if (expired || extensions >= 10) return;
       extensions++; LIMIT += 60; warned = false; extendBtn.hidden = true;
       alertEl.textContent = 'One more minute added.'; tick();
-      input.focus();
+      refocus();
     });
     function fmt(sec) { var m = Math.floor(sec / 60), r = sec % 60; return m + ':' + (r < 10 ? '0' : '') + r; }
     function tick() {
       var left = Math.max(0, LIMIT - Math.floor((Date.now() - started) / 1000));
       timerEl.textContent = left > 0 ? fmt(left) + ' left in this chat' : 'Time is up';
       timerEl.classList.toggle('low', left <= 30);
-      if (left <= 20 && left > 0 && !warned) {
+      if (left <= 30 && left > 0 && !warned) {
         warned = true;
-        if (extensions < 10) { extendBtn.hidden = false; alertEl.textContent = 'About 20 seconds left in this chat. Choose Add 1 more minute if you need more time.'; }
-        else alertEl.textContent = 'About 20 seconds left in this chat.';
+        if (extensions < 10) { extendBtn.hidden = false; alertEl.textContent = 'About 30 seconds left in this chat. Choose Add 1 more minute if you need more time.'; }
+        else alertEl.textContent = 'About 30 seconds left in this chat.';
       }
       if (left <= 0) { clearInterval(timerId); expired = true; if (!busy) finish(); }
     }
     function finish() {
+      var here = container.contains(document.activeElement);
       input.disabled = true; send.disabled = true; starters.hidden = true; extendBtn.hidden = true;
       alertEl.textContent = 'This chat has ended.';
       input.placeholder = 'This chat has ended';
       add('assistant', opts.endText || 'Our time is up. Thank you for talking with me!', 'thinking');
+      say(opts.endText || 'Our time is up. Thank you for talking with me!');
+      if (here) log.focus();
     }
     function startTimer() {
       if (started) return;
@@ -160,7 +176,7 @@
       el.className = 'talk-msg ' + (role === 'user' ? 'from-you' : 'from-them') + (cls ? ' ' + cls : '');
       if (role !== 'user') { var who = document.createElement('span'); who.className = 'who'; if (opts.avatar) { var av = document.createElement('img'); av.src = opts.avatar; av.alt = ''; av.className = 'who-face'; who.appendChild(av); } who.appendChild(document.createTextNode(opts.name + ' (AI)')); el.appendChild(who); }
       el.appendChild(document.createTextNode(text));
-      log.appendChild(el); log.scrollTo({ top: log.scrollHeight, behavior: 'smooth' }); return el;
+      log.appendChild(el); log.scrollTo({ top: log.scrollHeight, behavior: calm ? 'auto' : 'smooth' }); return el;
     }
     add('assistant', opts.greeting);
     var asked = {}; // Kid Cuts questions that got an answer
@@ -183,8 +199,8 @@
       add('user', q); history.push({ role: 'user', content: q });
       input.value = ''; send.disabled = true;
       var wait = add('assistant', '', 'thinking typing');
-      wait.setAttribute('aria-label', opts.name + ' is typing');
-      log.setAttribute('aria-busy', 'true');
+      var typing = document.createElement('span'); typing.className = 'sr-only'; typing.textContent = 'is typing'; wait.appendChild(typing);
+      function fail(text) { add('assistant', text, 'thinking'); say(text); }
       fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(opts.bank ? { character: opts.character, audience: 'kids', question: qid } : { character: opts.character, audience: opts.audience, messages: history.slice(-16) }) })
         .then(function (r) {
@@ -192,20 +208,20 @@
           if (type.indexOf('application/json') !== -1) {
             return r.json().then(function (d) {
               wait.remove();
-              if (r.ok && d.reply) { add('assistant', d.reply); history.push({ role: 'assistant', content: d.reply }); asked[qid] = true; }
-              else { history.pop(); starters.hidden = false; add('assistant', d.error || 'Something went wrong. Please try again.', 'thinking'); }
+              if (r.ok && d.reply) { add('assistant', d.reply); say(d.reply); history.push({ role: 'assistant', content: d.reply }); asked[qid] = true; }
+              else { history.pop(); starters.hidden = false; fail(d.error || 'Something went wrong. Please try again.'); }
             });
           }
           // Anything else that isn't a good plain-text answer is an error page, never speech.
           if (!r.ok || type.indexOf('text/plain') !== 0) {
-            wait.remove(); history.pop(); starters.hidden = false; add('assistant', 'Something went wrong. Please try again.', 'thinking'); return;
+            wait.remove(); history.pop(); starters.hidden = false; fail('Something went wrong. Please try again.'); return;
           }
           var reader = r.body.getReader(), dec = new TextDecoder(), text = '', bubble = null, node = null;
           function pump() {
             return reader.read().then(function (chunk) {
               if (chunk.done) {
-                if (!bubble) { wait.remove(); history.pop(); add('assistant', 'Something went wrong. Please try again.', 'thinking'); }
-                else { history.push({ role: 'assistant', content: text }); asked[qid] = true; }
+                if (!bubble) { wait.remove(); history.pop(); fail('Something went wrong. Please try again.'); }
+                else { say(text); history.push({ role: 'assistant', content: text }); asked[qid] = true; }
                 return;
               }
               text += dec.decode(chunk.value, { stream: true });
@@ -217,9 +233,11 @@
           }
           return pump();
         })
-        .catch(function () { wait.remove(); history.pop(); add('assistant', 'Could not connect. Please try again.', 'thinking'); })
-        .finally(function () { log.removeAttribute('aria-busy'); busy = false; if (expired) { finish(); return; } send.disabled = false;
-          if (opts.bank) { renderStarters(); starters.hidden = false; var first = starters.querySelector('button'); if (first) first.focus(); } else input.focus(); });
+        .catch(function () { wait.remove(); history.pop(); fail('Could not connect. Please try again.'); })
+        .finally(function () { busy = false; if (expired) { finish(); return; } send.disabled = false;
+          var here = inside(); // don't pull someone back who has moved on
+          if (opts.bank) { renderStarters(); starters.hidden = false; }
+          if (here) { if (opts.bank && !starters.querySelector('button')) log.focus(); else refocus(); } });
     }
     form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); });
     return { focus: function () { var t = opts.bank ? starters.querySelector('button') : input; if (t) t.focus(); } };
@@ -246,13 +264,13 @@
       chatArea.hidden = status !== 'adult'; gate.hidden = status === 'adult';
       if (status === 'adult') return chat.focus();
       if (status === 'child') {
-        gate.innerHTML = '<p class="age-msg">This chat is for older students and grown-ups. You can still talk with ' + name + ' in our Kid Cuts version, made just for young learners!</p>' +
-          '<button class="btn btn-small" type="button">Go to Kid Cuts</button>';
+        gate.innerHTML = '<p class="age-msg" id="' + pid + '-msg">This chat is for older students and grown-ups. You can still talk with ' + name + ' in our Kid Cuts version, made just for young learners!</p>' +
+          '<button class="btn btn-small" type="button" aria-describedby="' + pid + '-msg">Go to Kid Cuts</button>';
         gate.querySelector('button').addEventListener('click', function () {
           var pick = document.querySelector('.kidtalk-pick[data-character="' + key + '"]');
           var kc = document.getElementById('kid-cuts');
           if (!kc) { location.href = '/kid-cuts#talk=' + key; return; }
-          kc.scrollIntoView({ behavior: 'smooth' });
+          kc.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
           if (pick) setTimeout(function () { pick.click(); }, 400);
         });
         return gate.querySelector('button').focus();
@@ -284,10 +302,11 @@
   // Kid Cuts chat: pick a face, then talk
   document.querySelectorAll('.kidtalk').forEach(function (box) {
     var area = box.querySelector('.kidtalk-chat'), picks = box.querySelectorAll('.kidtalk-pick');
+    var news = document.createElement('p'); news.className = 'sr-only'; news.setAttribute('role', 'status'); box.appendChild(news);
     function open(key) {
       var k = KID[key];
       picks.forEach(function (p) { p.setAttribute('aria-pressed', String(p.dataset.character === key)); });
-      area.hidden = false;
+      area.hidden = false; news.textContent = '';
       area.innerHTML = '<p class="talk-notice">Loading questions…</p>';
       fetch('/api/chat?kids=' + key).then(function (r) { if (!r.ok) throw new Error('questions'); return r.json(); }).then(function (d) {
       buildChat(area, { bank: d.questions || [], character: key, name: k.name, audience: 'kids', idBase: 'kidtalk-' + key, avatar: 'assets/img/kid-avatar-' + key + '.jpg',
@@ -295,7 +314,7 @@
         endText: 'That\u2019s all the time we have today! Thanks for your great questions. You can watch my Kid Cut to learn even more.',
         notice: '<strong>Just for fun and learning!</strong> This is a computer (AI) pretending to be ' + k.full +
           ' using history books. It is not the real person, and it can make mistakes. Kids choose from ready-made questions, so nothing you type is collected. Grown-ups: we don\u2019t save chats. <a href="/terms">Terms of Use</a> \u00b7 <a href="/privacy">Privacy</a>' }).focus();
-      }).catch(function () { area.innerHTML = '<p class="talk-notice">Sorry, the questions could not load. Please try again.</p>'; });
+      }).catch(function () { area.innerHTML = '<p class="talk-notice">Sorry, the questions could not load. Please try again.</p>'; news.textContent = 'Sorry, the questions could not load. Please try again.'; });
     }
     picks.forEach(function (p) { p.addEventListener('click', function () { open(p.dataset.character); }); });
     var m = /^#talk=(\w+)$/.exec(location.hash);
@@ -304,7 +323,7 @@
 
   // Gentle reveal on scroll
   var items = document.querySelectorAll('.section-head, .episode, .more-coming, .mv-card, .values li, .stat, .steps li, .disclosure, .callout, .purpose, .lineup-card, .kc-steps li, .kc-compare, .kc-note');
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if ('IntersectionObserver' in window && !calm) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
