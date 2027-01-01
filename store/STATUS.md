@@ -1,7 +1,7 @@
 # Faces of History Store: launch tracker
 
 Owner: Matthew (decisions, payments, account sign-ups). GM: Claude (prep, drafts, file checks, follow-ups).
-Last updated: December 16, 2026. Plan documents are in `store/docs/`. The launch kit is unpacked in `store/launch-kit/` (kept out of git and off the website).
+Last updated: January 1, 2027. **All inventory orders are on hold (Matthew, Jan 1): nothing is being ordered or paid.** Plan documents are in `store/docs/`. The launch kit is unpacked in `store/launch-kit/` (kept out of git and off the website).
 
 ## Status today
 
@@ -11,18 +11,18 @@ Last updated: December 16, 2026. Plan documents are in `store/docs/`. The launch
 | 2 | Enamelore: original two-pin request (Douglass, Tubman) | Matthew | Dec 16 | Sent Dec 16. A reply that replaces it (quote and proof all nine, order Mudd, Hannibal, Tubman) is in Gmail Drafts in the same thread, not sent |
 | 3 | PinProsPlus coin request | Matthew | Dec 16 | ON HOLD (Matthew, Jan 1). Quote received (see Coin quote below). Reply with design, finish and logistics questions stays in Gmail Drafts, not sent |
 | 4 | CoinReplicas wholesale request | Matthew | Dec 16 | Sent Dec 16 |
-| 5 | Send the two follow-up replies (Enamelore nine-pin update, PinProsPlus origin question) | Matthew (or GM on your go-ahead) | Dec 17 | Ready in Drafts. Send the Enamelore reply before they proof the original two designs |
+| 5 | Enamelore nine-pin reply and PinProsPlus reply | Matthew | Later | On hold: both stay unsent in Gmail Drafts |
 | 6 | Create the Fourthwall account, upgrade to Pro ($19/mo or $180/yr) | Matthew (needs your sign-in and card) | Dec 17 | Not started |
 | 7 | Submit the Fourthwall contact sales form for Fulfilled by Fourthwall (text is in `docs/faces-of-history-partner-setup.md`, section 1) | Matthew | Dec 17 | Not started |
-| 8 | Approve Enamelore proofs the day they arrive (24-hour turnaround) | Matthew | Dec 18 | Waiting on Enamelore |
+| 8 | Approve Enamelore proofs | Matthew | Later | On hold. If a proof arrives, no approval means no order |
 | 9 | Approve PinProsPlus proof; review the 3D and numbering quote | Matthew | Later | On hold |
-| 10 | Get CoinReplicas' written confirmation of COPY marking and a Cleopatra run | Matthew | Dec 21 | Waiting |
-| 11 | Pay the inventory orders: 150 pins (about $1,600 before duties) and 50 replicas ($650). Coins on hold | Matthew | ASAP | Not started |
-| 12 | Create the six warehouse SKUs in Fourthwall (FOH-PIN-E01-MUDD, FOH-PIN-E02-HANN, FOH-PIN-E04-TUBM, FOH-COIN-S1, FOH-COIN-E02-HANN, FOH-ART-HANN-SHEKEL) and file the inbound form | Matthew, with GM prep | Dec 22 to 23 | Not started |
-| 13 | Make Code 128 barcodes for the six SKUs and send them to each maker | GM can generate | Dec 23 | Ready to do once SKUs exist |
+| 10 | CoinReplicas confirmation (COPY marking, Cleopatra run) | Matthew | Later | On hold |
+| 11 | Pay inventory orders (pins, coins, replicas) | Matthew | Later | On hold: nothing ordered or paid |
+| 12 | Warehouse SKUs and inbound form | Matthew, with GM prep | Later | On hold (no inventory) |
+| 13 | Code 128 barcodes for warehouse SKUs | GM | Later | On hold (no inventory) |
 | 14 | Build print-on-demand listings and order samples (about $200) | Matthew | Dec 23 to 29 | Not started |
 | 15 | Publish print-on-demand items (soft launch) | Matthew | Jan 12 | Not started |
-| 16 | Launch pins and the Hannibal replica (coins on hold) | Matthew | Jan 25 | Not started |
+| 16 | Launch pins, coins and replicas | Matthew | Later | On hold |
 | 17 | Apply to the YouTube Partner Program (1,000 subs, 4,000 watch hours) | Matthew | Before Feb 1 | In progress |
 
 ## Decisions (December 16)
@@ -30,6 +30,12 @@ Last updated: December 16, 2026. Plan documents are in `store/docs/`. The launch
 - **Pins:** quote and proof all nine now; order only the three live episodes (Mudd, Hannibal, Tubman), 50 each. Order the other six about four weeks before each episode releases.
 - **Fourthwall contact sales form:** change the plan's wording to "150 hard enamel pins (three SKUs of 50)" and a 350-unit total. The units arrive from three makers, so ask whether that counts toward the 250-unit first-shipment rule.
 - **Cash before launch:** about $3,980 plus duties on the pins (about $3,780 for inventory and $200 for samples), up from $3,450 because the launch now has three pins instead of two.
+
+## All orders on hold (January 1)
+
+- Matthew is not ordering anything. No pins, coins or replicas have been approved or paid, and no Gmail drafts will be sent.
+- The three original requests (Enamelore, PinProsPlus, CoinReplicas) went out on December 16, so the makers may still send proofs or quotes. A proof or quote is not an order; nothing is made until it is approved and paid.
+- Still possible with no inventory: print-on-demand items (Fourthwall prints each one when it sells), which need no upfront order beyond optional samples. Not started; only if Matthew wants it.
 
 ## Coins on hold (January 1)
 
