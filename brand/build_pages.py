@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# NOTE, Jan 1, 2027: the pages have been edited by hand since this first made them (Douglass film, new titles,
+# accessibility fixes). Running it again would undo those edits.
 """Generate SEO landing pages for Faces of History from index.html's shared header/footer."""
 import json, re, html, pathlib
 

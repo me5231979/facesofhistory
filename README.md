@@ -31,7 +31,8 @@ Then open http://localhost:8000.
 1. Add the thumbnail to `assets/img/` (1280×720 JPG + WebP).
    If the person is listed under "On the horizon", remove their lineup card.
 2. Copy the Episode 01 `<article class="episode episode-featured">` block in `index.html`.
-3. Set `data-video-id` to the YouTube video ID (the part after `/embed/` or `?v=`).
+3. Newest film first. Keep the title the same as on YouTube.
+4. Set `data-video-id` to the YouTube video ID (the part after `/embed/` or `?v=`).
 
 ## Deploying
 
