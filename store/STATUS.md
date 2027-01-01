@@ -1,7 +1,7 @@
 # Faces of History Store: launch tracker
 
 Owner: Matthew (decisions, payments, account sign-ups). GM: Claude (prep, drafts, file checks, follow-ups).
-Last updated: January 1, 2027. **All inventory orders are on hold (Matthew, Jan 1): nothing is being ordered or paid.** Plan documents are in `store/docs/`. The launch kit is unpacked in `store/launch-kit/` (kept out of git and off the website).
+Last updated: January 1, 2027. **Store paused (Matthew, Jan 1): nothing will be set up until the subscriber base is cleaned up and reaches 10,000 validated US subscribers.** Plan documents are in `store/docs/`. The launch kit is unpacked in `store/launch-kit/` (kept out of git and off the website).
 
 ## Status today
 
