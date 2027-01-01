@@ -161,10 +161,11 @@
     function finish() {
       var here = container.contains(document.activeElement);
       input.disabled = true; send.disabled = true; starters.hidden = true; extendBtn.hidden = true;
-      alertEl.textContent = 'This chat has ended.';
+      alertEl.textContent = '';
       input.placeholder = 'This chat has ended';
       add('assistant', opts.endText || 'Our time is up. Thank you for talking with me!', 'thinking');
-      say(opts.endText || 'Our time is up. Thank you for talking with me!');
+      // One message, said once: moving into the chat reads its name, and this line reads the rest.
+      sayEl.textContent = 'This chat has ended. ' + opts.name + ': ' + (opts.endText || 'Our time is up. Thank you for talking with me!');
       if (here) log.focus();
     }
     function startTimer() {
